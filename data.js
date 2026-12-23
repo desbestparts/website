@@ -6,7 +6,7 @@ const PRODUCTS=[
   "code": "JOST KZ101601",
   "brand": "JOST",
   "cat": "Trailer",
-  "img": "images/trailer.webp",
+  "img": "images/kingpin.png",
   "desc": "Kingpin 3.5 inch untuk fifth wheel JSK 38, JSK 50, JSK 52.",
   "spec": "Ukuran: 3.5 inch | Aplikasi: JSK 38/50/52 | Kondisi: Baru Original"
  },

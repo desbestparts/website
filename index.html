@@ -1,1081 +1,255 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>DES-BEST | Industrial Truck, Trailer, Engine, Filter, Bearing & Seal Parts</title>
-  <style>
-    :root {
-      --bg-orange: #FFA300;
-      --blue-industrial: #006EC0;
-      --blue-dark: #004e8a;
-      --text-white: #FFFFFF;
-      --shadow-text: 1px 1px 3px rgba(0, 0, 0, 0.75);
-      --shadow-box: 0 6px 16px rgba(0, 0, 0, 0.35);
-      --border-light: 2px solid rgba(255, 255, 255, 0.35);
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-orange);
-      color: var(--text-white);
-      text-shadow: var(--shadow-text);
-      line-height: 1.6;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    /* Header & Navigasi */
-    header {
-      background-color: var(--blue-industrial);
-      box-shadow: var(--shadow-box);
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      border-bottom: 3px solid #FFFFFF;
-    }
-
-    .nav-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 12px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 15px;
-    }
-
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      cursor: pointer;
-    }
-
-    .brand-logo {
-      background: #FFFFFF;
-      color: var(--blue-industrial);
-      text-shadow: none;
-      font-weight: 900;
-      font-size: 1.3rem;
-      padding: 6px 12px;
-      border-radius: 6px;
-      letter-spacing: 1px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
-    }
-
-    .brand-title h1 {
-      font-size: 1.25rem;
-      letter-spacing: 0.5px;
-      line-height: 1.2;
-    }
-
-    .brand-title span {
-      font-size: 0.78rem;
-      opacity: 0.95;
-      display: block;
-    }
-
-    nav.tab-menu {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .tab-btn {
-      background-color: var(--blue-dark);
-      color: var(--text-white);
-      text-shadow: var(--shadow-text);
-      border: 2px solid rgba(255, 255, 255, 0.5);
-      padding: 8px 16px;
-      border-radius: 6px;
-      font-weight: 700;
-      font-size: 0.9rem;
-      cursor: pointer;
-      transition: all 0.25s ease;
-    }
-
-    .tab-btn:hover,
-    .tab-btn.active {
-      background-color: var(--bg-orange);
-      border-color: #FFFFFF;
-      transform: translateY(-2px);
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-    }
-
-    /* Main Container */
-    main {
-      max-width: 1200px;
-      width: 100%;
-      margin: 24px auto;
-      padding: 0 20px;
-      flex: 1;
-    }
-
-    .tab-content {
-      display: none;
-      animation: fadeIn 0.35s ease;
-    }
-
-    .tab-content.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    /* Industrial Blue Frames */
-    .frame {
-      background-color: var(--blue-industrial);
-      border: var(--border-light);
-      border-radius: 12px;
-      padding: 24px;
-      margin-bottom: 24px;
-      box-shadow: var(--shadow-box);
-    }
-
-    .frame-title {
-      font-size: 1.5rem;
-      border-bottom: 2px solid rgba(255,255,255,0.45);
-      padding-bottom: 10px;
-      margin-bottom: 16px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    /* Hero Section */
-    .hero {
-      display: grid;
-      grid-template-columns: 1.4fr 1fr;
-      gap: 24px;
-      align-items: center;
-    }
-
-    .hero h2 {
-      font-size: 2rem;
-      margin-bottom: 12px;
-      line-height: 1.25;
-    }
-
-    .hero p {
-      font-size: 1.05rem;
-      margin-bottom: 18px;
-    }
-
-    .hero-badges {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .badge {
-      background: rgba(0, 0, 0, 0.25);
-      border: 1px solid #FFFFFF;
-      padding: 5px 12px;
-      border-radius: 20px;
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .hero-stats {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-    }
-
-    .stat-card {
-      background: var(--blue-dark);
-      border: 1px solid rgba(255,255,255,0.4);
-      border-radius: 8px;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .stat-card strong {
-      font-size: 1.6rem;
-      display: block;
-    }
-
-    /* Buttons */
-    .btn {
-      display: inline-block;
-      background-color: var(--bg-orange);
-      color: var(--text-white);
-      text-shadow: var(--shadow-text);
-      border: 2px solid #FFFFFF;
-      padding: 10px 20px;
-      border-radius: 6px;
-      font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.2s, background 0.2s;
-      font-size: 0.95rem;
-    }
-
-    .btn:hover {
-      transform: translateY(-2px);
-      background-color: #e69200;
-    }
-
-    .btn-secondary {
-      background-color: var(--blue-dark);
-    }
-
-    .btn-secondary:hover {
-      background-color: #003e6e;
-    }
-
-    /* Grids & Cards */
-    .grid-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
-      gap: 18px;
-    }
-
-    .grid-4 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 16px;
-    }
-
-    .card {
-      background-color: var(--blue-dark);
-      border: 2px solid rgba(255, 255, 255, 0.35);
-      border-radius: 10px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s, border-color 0.2s;
-    }
-
-    .card:hover {
-      transform: translateY(-4px);
-      border-color: #FFFFFF;
-    }
-
-    .card-icon {
-      font-size: 2rem;
-      margin-bottom: 8px;
-    }
-
-    .card h3 {
-      font-size: 1.15rem;
-      margin-bottom: 8px;
-    }
-
-    .card p {
-      font-size: 0.92rem;
-      margin-bottom: 12px;
-      opacity: 0.95;
-    }
-
-    .card-meta {
-      font-size: 0.82rem;
-      background: rgba(0, 0, 0, 0.25);
-      padding: 6px 10px;
-      border-radius: 6px;
-      margin-bottom: 12px;
-    }
-
-    /* Filter Bar Produk */
-    .filter-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 18px;
-      align-items: center;
-      justify-content: space-between;
-    }
-
-    .filter-buttons {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .filter-btn {
-      background: var(--blue-dark);
-      color: #FFFFFF;
-      text-shadow: var(--shadow-text);
-      border: 1px solid rgba(255,255,255,0.6);
-      padding: 6px 14px;
-      border-radius: 20px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.88rem;
-    }
-
-    .filter-btn.active,
-    .filter-btn:hover {
-      background: var(--bg-orange);
-      border-color: #FFFFFF;
-    }
-
-    .search-input {
-      padding: 8px 14px;
-      border-radius: 6px;
-      border: 2px solid #FFFFFF;
-      background: var(--blue-dark);
-      color: #FFFFFF;
-      text-shadow: none;
-      font-size: 0.92rem;
-      min-width: 220px;
-    }
-
-    .search-input::placeholder {
-      color: rgba(255,255,255,0.8);
-    }
-
-    /* Brand Grid */
-    .brand-box {
-      background: var(--blue-dark);
-      border: 2px solid rgba(255,255,255,0.45);
-      border-radius: 8px;
-      padding: 16px;
-      text-align: center;
-      font-weight: 800;
-      font-size: 1.05rem;
-      letter-spacing: 0.5px;
-    }
-
-    .brand-box small {
-      display: block;
-      font-weight: 500;
-      font-size: 0.78rem;
-      margin-top: 4px;
-      opacity: 0.9;
-    }
-
-    /* Tabel Spesifikasi */
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      margin-top: 10px;
-      background: var(--blue-dark);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    th, td {
-      border: 1px solid rgba(255,255,255,0.35);
-      padding: 10px 12px;
-      text-align: left;
-      font-size: 0.92rem;
-    }
-
-    th {
-      background: rgba(0, 0, 0, 0.25);
-      font-weight: 700;
-    }
-
-    /* Form Kontak / RFQ */
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-    }
-
-    .form-group {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 12px;
-    }
-
-    .form-group.full {
-      grid-column: 1 / -1;
-    }
-
-    label {
-      font-weight: 700;
-      font-size: 0.92rem;
-    }
-
-    input, select, textarea {
-      padding: 10px 12px;
-      border-radius: 6px;
-      border: 2px solid rgba(255,255,255,0.7);
-      background: var(--blue-dark);
-      color: #FFFFFF;
-      font-size: 0.95rem;
-      text-shadow: none;
-    }
-
-    input::placeholder, textarea::placeholder {
-      color: rgba(255,255,255,0.75);
-    }
-
-    /* Modal Detail Produk */
-    .modal-backdrop {
-      display: none;
-      position: fixed;
-      inset: 0;
-      background: rgba(0, 0, 0, 0.7);
-      z-index: 2000;
-      justify-content: center;
-      align-items: center;
-      padding: 20px;
-    }
-
-    .modal-backdrop.show {
-      display: flex;
-    }
-
-    .modal {
-      background: var(--blue-industrial);
-      border: 3px solid #FFFFFF;
-      border-radius: 12px;
-      max-width: 680px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 24px;
-      box-shadow: 0 10px 30px rgba(0,0,0,0.5);
-      position: relative;
-    }
-
-    .modal-close {
-      position: absolute;
-      top: 14px;
-      right: 16px;
-      background: var(--bg-orange);
-      color: #FFFFFF;
-      border: 2px solid #FFFFFF;
-      border-radius: 50%;
-      width: 34px;
-      height: 34px;
-      font-weight: 900;
-      cursor: pointer;
-    }
-
-    /* Footer */
-    footer {
-      background-color: var(--blue-industrial);
-      border-top: 3px solid #FFFFFF;
-      padding: 24px 20px;
-      margin-top: auto;
-      box-shadow: 0 -4px 12px rgba(0,0,0,0.25);
-    }
-
-    .footer-inner {
-      max-width: 1200px;
-      margin: 0 auto;
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 20px;
-    }
-
-    .footer-bottom {
-      max-width: 1200px;
-      margin: 16px auto 0;
-      padding-top: 12px;
-      border-top: 1px solid rgba(255,255,255,0.35);
-      text-align: center;
-      font-size: 0.88rem;
-    }
-
-    @media (max-width: 768px) {
-      .hero, .form-grid {
-        grid-template-columns: 1fr;
-      }
-      .nav-container {
-        justify-content: center;
-        text-align: center;
-      }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRAKPART — Supplier Suku Cadang Truk, Trailer & Mesin Industri</title>
+<meta name="description" content="TRAKPART menyediakan suku cadang truk, trailer, mesin diesel, filter, dan bearing berkualitas dengan pengiriman ke seluruh Indonesia.">
+<meta name="theme-color" content="#006EC0">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="assets/css/style.css">
 </head>
-<body>
-
-  <!-- Header & Tab Menu -->
-  <header>
-    <div class="nav-container">
-      <div class="brand" onclick="switchTab('beranda')">
-        <div class="brand-logo">DB</div>
-        <div class="brand-title">
-          <h1>DES-BEST PARTS</h1>
-          <span>Heavy Duty Truck, Trailer, Engine, Filter, Bearing & Seal</span>
-        </div>
+<body data-page="home">
+<a class="skip-link" href="#konten">Lewati ke konten</a>
+<header class="site-header">
+  <div class="header-bar">
+    <a class="brand" href="index.html" aria-label="TRAKPART - Beranda">
+      <span class="brand-logo"><span>TP</span></span>
+      <span class="brand-text"><strong>TRAKPART</strong><small>Spare Parts</small></span>
+    </a>
+    <nav class="main-nav" aria-label="Navigasi utama"><a class="nav-tab is-active" href="index.html">Home</a><a class="nav-tab" href="about.html">About Us</a><a class="nav-tab" href="brand.html">Brand</a><a class="nav-tab" href="product.html">Product</a><a class="nav-tab" href="services.html">Services</a><a class="nav-tab" href="contact.html">Contact</a></nav>
+    <a class="header-cta btn btn-primary btn-sm" href="contact.html">Minta Penawaran</a>
+    <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="navPanel" aria-label="Buka menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="nav-panel" id="navPanel" data-open="false" aria-label="Menu seluler"><a class="is-active" href="index.html">Home</a><a class="" href="about.html">About Us</a><a class="" href="brand.html">Brand</a><a class="" href="product.html">Product</a><a class="" href="services.html">Services</a><a class="" href="contact.html">Contact</a></div>
+</header>
+<main id="konten">
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy reveal">
+      <span class="eyebrow"><span class="dot"></span> Distributor Suku Cadang</span>
+      <h1>Suku Cadang <span class="text-blue">Truk, Trailer</span> &amp; Mesin Industri</h1>
+      <p class="lead">Dari rem, suspensi, turbocharger, hingga filter dan bearing — TRAKPART menyediakan suku cadang original untuk armada komersial Anda, siap kirim ke seluruh Indonesia.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="product.html">Lihat Katalog <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn btn-outline btn-lg" href="contact.html">Konsultasi Gratis</a>
       </div>
-
-      <nav class="tab-menu">
-        <button class="tab-btn active" data-tab="beranda" onclick="switchTab('beranda')">Beranda</button>
-        <button class="tab-btn" data-tab="produk" onclick="switchTab('produk')">Katalog Produk</button>
-        <button class="tab-btn" data-tab="brands" onclick="switchTab('brands')">Brand Support</button>
-        <button class="tab-btn" data-tab="services" onclick="switchTab('services')">Layanan & Tentang</button>
-        <button class="tab-btn" data-tab="kontak" onclick="switchTab('kontak')">Hubungi Kami</button>
-      </nav>
+      <div class="hero-trust">
+        <div class="trust-item"><strong>15+</strong><span>Tahun Berpengalaman</span></div>
+        <div class="trust-item"><strong>12rb</strong><span>Item Tersedia</span></div>
+        <div class="trust-item"><strong>300+</strong><span>Pelanggan Armada</span></div>
+      </div>
     </div>
-  </header>
-
-  <main>
-    <!-- TAB 1: BERANDA -->
-    <section id="beranda" class="tab-content active">
-      <div class="frame hero">
-        <div>
-          <h2>Solusi Lengkap Suku Cadang Truk, Trailer & Alat Berat</h2>
-          <p>
-            Melayani kebutuhan suku cadang industri, transportasi, dan pertambangan dengan standar kualitas OEM.
-            Tersedia komponen lengkap mulai dari sistem <strong>Trailer & Axle</strong>, <strong>Engine</strong>,
-            <strong>Filter</strong>, <strong>Bearing</strong>, hingga <strong>Oil Seal & Repair Kit</strong>.
-          </p>
-          <div class="hero-badges">
-            <span class="badge">Truck & Commercial Parts</span>
-            <span class="badge">Trailer Axle & Suspension</span>
-            <span class="badge">Engine & Cooling</span>
-            <span class="badge">Filtration, Bearing & Seal</span>
-          </div>
-          <div style="display:flex; gap:12px; flex-wrap:wrap;">
-            <button class="btn" onclick="switchTab('produk')">Lihat Katalog Produk</button>
-            <button class="btn btn-secondary" onclick="switchTab('kontak')">Minta Penawaran (RFQ)</button>
-          </div>
-        </div>
-
-        <div class="hero-stats">
-          <div class="stat-card">
-            <strong>6+</strong>
-            <span>Kategori Utama</span>
-          </div>
-          <div class="stat-card">
-            <strong>20+</strong>
-            <span>Merek Global</span>
-          </div>
-          <div class="stat-card">
-            <strong>OEM</strong>
-            <span>Standar Kualitas</span>
-          </div>
-          <div class="stat-card">
-            <strong>24 Jam</strong>
-            <span>Respon Inquiry</span>
-          </div>
-        </div>
+    <div class="hero-visual reveal reveal-delay-1">
+      <div class="hero-frame">
+        <img src="assets/img/hero.jpg" alt="Armada truk trailer di area gudang TRAKPART" width="1300" height="731">
       </div>
-
-      <div class="frame">
-        <div class="frame-title">
-          <span>Grup Produk Utama</span>
-          <button class="btn btn-secondary" onclick="switchTab('produk')" style="padding:6px 14px; font-size:0.85rem;">Semua Produk →</button>
-        </div>
-        <div class="grid-3">
-          <div class="card">
-            <div>
-              <div class="card-icon">🚛</div>
-              <h3>Sparepart Truk & Brake</h3>
-              <p>Brake lining, brake drum, brake shoe, slack adjuster, camshaft, dan komponen kemudi/suspensi untuk beban berat.</p>
-            </div>
-            <button class="btn" onclick="jumpToCategory('Truck & Brake')">Jelajahi</button>
-          </div>
-          <div class="card">
-            <div>
-              <div class="card-icon">🚚</div>
-              <h3>Trailer, Axle & Suspension</h3>
-              <p>Cantilever bogie suspension, semi trailer axle, air suspension, landing gear, kingpin, dan fifth wheel parts.</p>
-            </div>
-            <button class="btn" onclick="jumpToCategory('Trailer & Axle')">Jelajahi</button>
-          </div>
-          <div class="card">
-            <div>
-              <div class="card-icon">⚙️</div>
-              <h3>Engine & Transmisi</h3>
-              <p>Komponen mesin, sistem pendingin (cooling), sensor kelistrikan, serta transmisi untuk performa optimal di medan ekstrem.</p>
-            </div>
-            <button class="btn" onclick="jumpToCategory('Engine')">Jelajahi</button>
-          </div>
-          <div class="card">
-            <div>
-              <div class="card-icon">🛢️</div>
-              <h3>Filter (Filtration)</h3>
-              <p>Filter oli, filter bahan bakar, filter udara, dan separator kualitas tinggi guna mencegah downtime armada.</p>
-            </div>
-            <button class="btn" onclick="jumpToCategory('Filter')">Jelajahi</button>
-          </div>
-          <div class="card">
-            <div>
-              <div class="card-icon">🔘</div>
-              <h3>Bearing & Aksesori</h3>
-              <p>Tapered roller bearing seperti tipe 518445/10, 32222, 32314 untuk hub roda, axle, dan komponen berputar.</p>
-            </div>
-            <button class="btn" onclick="jumpToCategory('Bearing')">Jelajahi</button>
-          </div>
-          <div class="card">
-            <div>
-              <div class="card-icon">🛡️</div>
-              <h3>Seal & Repair Kit</h3>
-              <p>Oil seal, seal carrier, hub cap with O-ring, dust cover, serta repair kit lengkap untuk camshaft dan axle.</p>
-            </div>
-            <button class="btn" onclick="jumpToCategory('Seal & Kit')">Jelajahi</button>
-          </div>
-        </div>
+      <div class="hero-badge hero-badge-1">
+        <span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 7.9-7 10-4-2.1-7-5.6-7-10V6z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span>
+        <div><strong>Garansi Resmi</strong><span>Produk original &amp; bergaransi</span></div>
       </div>
-    </section>
-
-    <!-- TAB 2: KATALOG PRODUK -->
-    <section id="produk" class="tab-content">
-      <div class="frame">
-        <div class="frame-title">
-          <span>Katalog Suku Cadang</span>
-        </div>
-
-        <div class="filter-bar">
-          <div class="filter-buttons" id="categoryButtons">
-            <button class="filter-btn active" onclick="filterProducts('Semua', this)">Semua</button>
-            <button class="filter-btn" onclick="filterProducts('Trailer & Axle', this)">Trailer & Axle</button>
-            <button class="filter-btn" onclick="filterProducts('Truck & Brake', this)">Truck & Brake</button>
-            <button class="filter-btn" onclick="filterProducts('Engine', this)">Engine</button>
-            <button class="filter-btn" onclick="filterProducts('Filter', this)">Filter</button>
-            <button class="filter-btn" onclick="filterProducts('Bearing', this)">Bearing</button>
-            <button class="filter-btn" onclick="filterProducts('Seal & Kit', this)">Seal & Kit</button>
-          </div>
-          <input type="text" id="searchBox" class="search-input" placeholder="Cari nama atau part no..." oninput="renderProducts()" />
-        </div>
-
-        <div class="grid-3" id="productGrid"></div>
+      <div class="hero-badge hero-badge-2">
+        <span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-6.5 18-3.5-7-7-3.5z"/></svg></span>
+        <div><strong>Pengiriman Nasional</strong><span>Siap kirim ke seluruh Indonesia</span></div>
       </div>
-    </section>
-
-    <!-- TAB 3: BRAND SUPPORT -->
-    <section id="brands" class="tab-content">
-      <div class="frame">
-        <div class="frame-title">
-          <span>Dukungan Merek Global (Brand Support)</span>
-        </div>
-        <p style="margin-bottom: 18px;">
-          Menyediakan dan mendukung pengadaan suku cadang dari merek-merek global terpercaya untuk sektor pertambangan, transportasi, logistik, dan industri.
-        </p>
-
-        <h3 style="margin: 14px 0 10px;">Trailer, Axle & Braking Systems</h3>
-        <div class="grid-4" style="margin-bottom: 20px;">
-          <div class="brand-box">JOST<small>Fifth Wheel & Landing Gear</small></div>
-          <div class="brand-box">BPW<small>Trailer Axle & Suspension</small></div>
-          <div class="brand-box">YORK<small>Trailer Running Gear</small></div>
-          <div class="brand-box">ZF / WABCO<small>Axle, Air Brake & Driveline</small></div>
-          <div class="brand-box">BENDIX<small>Commercial Braking Systems</small></div>
-          <div class="brand-box">MGM BRAKES<small>Spring Brake Actuators</small></div>
-          <div class="brand-box">RINGFEDER<small>Coupling Systems</small></div>
-          <div class="brand-box">TEXTAR / FRAS-LE<small>Brake Lining & Pads</small></div>
-        </div>
-
-        <h3 style="margin: 14px 0 10px;">Engine, Filtration, Bearing & Sealing</h3>
-        <div class="grid-4">
-          <div class="brand-box">MAHLE<small>Engine & Filtration</small></div>
-          <div class="brand-box">HENGST<small>Fuel, Oil & Air Filters</small></div>
-          <div class="brand-box">BOSCH<small>Electrical & Fuel Injection</small></div>
-          <div class="brand-box">FAG / INA / LuK<small>Bearing & Clutch Systems</small></div>
-          <div class="brand-box">ELRING<small>Gaskets & Oil Seals</small></div>
-          <div class="brand-box">VICTOR REINZ<small>Sealing Solutions</small></div>
-          <div class="brand-box">LEMFORDER<small>Steering & Suspension</small></div>
-          <div class="brand-box">OPTIBELT / DAYCO<small>Drive Belts & Tensioners</small></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- TAB 4: LAYANAN & TENTANG -->
-    <section id="services" class="tab-content">
-      <div class="frame">
-        <div class="frame-title">
-          <span>Tentang Kami & Layanan</span>
-        </div>
-        <p style="margin-bottom: 16px;">
-          Kami berdedikasi menjadi mitra pengadaan suku cadang truk, trailer, dan alat berat yang andal. Dengan fokus pada ketepatan spesifikasi teknis, ketersediaan barang, dan dokumentasi lengkap (PO, DO, BAST, dan resi pengiriman), kami membantu armada dan workshop Anda meminimalkan <em>downtime</em> serta menjaga produktivitas operasional tetap maksimal.
-        </p>
-        <div class="grid-3">
-          <div class="card">
-            <h3>📦 Pengadaan Suku Cadang</h3>
-            <p>Supply part OEM & aftermarket berkualitas tinggi untuk truk Eropa, Jepang, maupun unit trailer heavy-duty.</p>
-          </div>
-          <div class="card">
-            <h3>🔧 Dukungan Perawatan Armada</h3>
-            <p>Konsultasi kecocokan nomor komponen (cross-reference) untuk axle, bearing, oil seal, filter, dan engine kit.</p>
-          </div>
-          <div class="card">
-            <h3>🚚 Pengiriman Cepat & Aman</h3>
-            <p>Packing standar industri dengan verifikasi foto, surat jalan, serta pengiriman ke seluruh wilayah Indonesia.</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="frame">
-        <div class="frame-title">
-          <span>Keunggulan Teknis & Kontrol Kualitas</span>
-        </div>
-        <table>
-          <thead>
-            <tr>
-              <th>Aspek</th>
-              <th>Standar Layanan</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td><strong>Akurasi Part Number</strong></td>
-              <td>Verifikasi silang berdasarkan katalog resmi (e-Catalogue / Part Finder) sebelum pemesanan.</td>
-            </tr>
-            <tr>
-              <td><strong>Sertifikasi Material</strong></td>
-              <td>Produk axle & suspensi memenuhi standar internasional seperti SAE1527, IATF, dan ISO 9001.</td>
-            </tr>
-            <tr>
-              <td><strong>Kepatuhan Dokumen</strong></td>
-              <td>Kelengkapan dokumen komersial dan pajak untuk kebutuhan perusahaan dan industri.</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </section>
-
-    <!-- TAB 5: KONTAK & RFQ -->
-    <section id="kontak" class="tab-content">
-      <div class="frame">
-        <div class="frame-title">
-          <span>Hubungi Kami & Permintaan Penawaran (RFQ)</span>
-        </div>
-        <div class="grid-3" style="margin-bottom: 20px;">
-          <div class="card">
-            <h3>📍 Alamat Kantor</h3>
-            <p>Kalimantan Timur, Indonesia<br />Melayani pengiriman nasional untuk sektor Tambang, Logistik & Industri.</p>
-          </div>
-          <div class="card">
-            <h3>📞 Telepon / WhatsApp</h3>
-            <p>+62 812-0000-0000<br />Senin – Sabtu: 08.00 – 17.00 WITA</p>
-          </div>
-          <div class="card">
-            <h3>✉️ Email Penawaran</h3>
-            <p>sales@des-best.example.com<br />Respon penawaran dalam 1×24 jam kerja.</p>
-          </div>
-        </div>
-
-        <form id="rfqForm" onsubmit="submitRFQ(event)">
-          <div class="form-grid">
-            <div class="form-group">
-              <label for="nama">Nama Lengkap *</label>
-              <input type="text" id="nama" required placeholder="Contoh: Budi Santoso" />
-            </div>
-            <div class="form-group">
-              <label for="perusahaan">Nama Perusahaan</label>
-              <input type="text" id="perusahaan" placeholder="Contoh: PT Maju Jaya Transport" />
-            </div>
-            <div class="form-group">
-              <label for="email">Email *</label>
-              <input type="email" id="email" required placeholder="email@perusahaan.com" />
-            </div>
-            <div class="form-group">
-              <label for="wa">No. WhatsApp / Telepon *</label>
-              <input type="text" id="wa" required placeholder="+62 812..." />
-            </div>
-            <div class="form-group full">
-              <label for="kategori">Kategori Produk</label>
-              <select id="kategori">
-                <option value="Trailer & Axle">Trailer & Axle</option>
-                <option value="Truck & Brake">Truck & Brake</option>
-                <option value="Engine">Engine</option>
-                <option value="Filter">Filter</option>
-                <option value="Bearing">Bearing</option>
-                <option value="Seal & Kit">Seal & Kit</option>
-              </select>
-            </div>
-            <div class="form-group full">
-              <label for="pesan">Detail Suku Cadang (Part Number, Ukuran, Qty) *</label>
-              <textarea id="pesan" rows="4" required placeholder="Tuliskan nama barang, part number, merek, dan jumlah kebutuhan..."></textarea>
-            </div>
-          </div>
-          <button type="submit" class="btn">Kirim Permintaan Penawaran</button>
-          <p id="rfqStatus" style="margin-top: 12px; font-weight: 700;"></p>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <!-- Modal Detail Produk -->
-  <div class="modal-backdrop" id="productModal" onclick="closeModal(event)">
-    <div class="modal">
-      <button class="modal-close" onclick="forceCloseModal()">✕</button>
-      <div id="modalBody"></div>
+      <div class="hero-exp"><strong>15+</strong><span>Tahun<br>Melayani</span></div>
     </div>
   </div>
+</section>
 
-  <!-- Footer -->
-  <footer>
-    <div class="footer-inner">
-      <div>
-        <h3 style="margin-bottom:8px;">DES-BEST PARTS</h3>
-        <p style="font-size:0.9rem;">
-          Penyedia suku cadang terpercaya untuk Truck, Trailer, Engine, Filter, Bearing, dan Seal bagi industri pertambangan dan transportasi.
-        </p>
+<div class="trustbar">
+  <div class="container">
+    <span class="trustbar-item"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 7.9-7 10-4-2.1-7-5.6-7-10V6z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg> Garansi resmi</span>
+    <span class="trustbar-item"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8"/><path d="M12 12v8"/></svg> Stok 12.000+ item</span>
+    <span class="trustbar-item"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-6.5 18-3.5-7-7-3.5z"/></svg> Pengiriman nasional</span>
+    <span class="trustbar-item"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.2L4 17l3 3 5.5-5.5a4 4 0 0 0 5.2-5.2l-2.5 2.5-2.5-2.5z"/></svg> Teknisi berpengalaman</span>
+    <span class="trustbar-item"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 21l5-2.4L17 21l-1.5-7.5"/></svg> Harga kompetitif</span>
+  </div>
+</div>
+
+<section class="section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow"><span class="dot"></span> Kategori Produk</span>
+      <h2>Semua yang Anda Butuhkan untuk Armada</h2>
+      <p>Lima kategori utama dengan ribuan item siap stok, dari kebutuhan harian hingga penggantian berkala.</p>
+    </div>
+    <div class="category-grid">
+      <a class="category-card reveal" href="product.html?cat=spare-truk">
+        <div class="category-img"><img src="assets/img/cat-truck.jpg" alt="Suku cadang truk" loading="lazy"><span class="category-count">48 item</span></div>
+        <div class="category-body"><h3>Spare Truk</h3><p>Rem, suspensi, kelistrikan</p><span class="category-arrow">→</span></div>
+      </a>
+      <a class="category-card reveal reveal-delay-1" href="product.html?cat=trailer">
+        <div class="category-img"><img src="assets/img/cat-trailer.jpg" alt="Komponen trailer" loading="lazy"><span class="category-count">32 item</span></div>
+        <div class="category-body"><h3>Trailer</h3><p>Landing gear, king pin</p><span class="category-arrow">→</span></div>
+      </a>
+      <a class="category-card reveal reveal-delay-2" href="product.html?cat=mesin">
+        <div class="category-img"><img src="assets/img/cat-engine.jpg" alt="Komponen mesin diesel" loading="lazy"><span class="category-count">56 item</span></div>
+        <div class="category-body"><h3>Mesin / Engine</h3><p>Turbo, water pump</p><span class="category-arrow">→</span></div>
+      </a>
+      <a class="category-card reveal reveal-delay-3" href="product.html?cat=filter">
+        <div class="category-img"><img src="assets/img/cat-filter.jpg" alt="Filter oli dan udara" loading="lazy"><span class="category-count">64 item</span></div>
+        <div class="category-body"><h3>Filter</h3><p>Oli, udara, solar</p><span class="category-arrow">→</span></div>
+      </a>
+      <a class="category-card reveal reveal-delay-3" href="product.html?cat=bearing">
+        <div class="category-img"><img src="assets/img/cat-bearing.jpg" alt="Bearing roda dan turbo" loading="lazy"><span class="category-count">40 item</span></div>
+        <div class="category-body"><h3>Bearing</h3><p>Roda, turbo, transmisi</p><span class="category-arrow">→</span></div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="background: var(--blue-mist); border-top: 1.5px solid var(--line); border-bottom: 1.5px solid var(--line);">
+  <div class="container split">
+    <div class="split-media reveal">
+      <div class="main-img"><img src="assets/img/about-team.jpg" alt="Gudang suku cadang TRAKPART" loading="lazy"></div>
+      <div class="media-card media-card-1">
+        <span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6L9 17l-5-5"/></svg></span>
+        <div><strong>Stok Selalu Tersedia</strong><span>Gudang 2.500 m² di Cikarang</span></div>
       </div>
-      <div>
-        <h3 style="margin-bottom:8px;">Navigasi Cepat</h3>
-        <p style="font-size:0.9rem; line-height:1.8;">
-          <a href="#" style="color:#fff;" onclick="switchTab('beranda'); return false;">Beranda</a><br />
-          <a href="#" style="color:#fff;" onclick="switchTab('produk'); return false;">Katalog Produk</a><br />
-          <a href="#" style="color:#fff;" onclick="switchTab('brands'); return false;">Brand Support</a><br />
-          <a href="#" style="color:#fff;" onclick="switchTab('kontak'); return false;">Hubungi Kami</a>
-        </p>
-      </div>
-      <div>
-        <h3 style="margin-bottom:8px;">Jam Operasional</h3>
-        <p style="font-size:0.9rem;">
-          Senin – Sabtu: 08.00 – 17.00 WITA<br />
-          Minggu / Hari Libur: Tutup
-        </p>
+      <div class="media-card media-card-2">
+        <span class="ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 3L10 14"/><path d="M21 3l-6.5 18-3.5-7-7-3.5z"/></svg></span>
+        <div><strong>Kirim Cepat</strong><span>Same day untuk Jabodetabek</span></div>
       </div>
     </div>
-    <div class="footer-bottom">
-      &copy; 2026 DES-BEST Industrial Parts. Siap digunakan untuk GitHub Pages.
+    <div class="reveal reveal-delay-1">
+      <span class="eyebrow"><span class="dot"></span> Kenapa TRAKPART</span>
+      <h2 style="font-size: clamp(28px, 3.4vw, 40px); margin: 18px 0 14px;">Mitra Suku Cadang yang Bisa Diandalkan</h2>
+      <p style="color: var(--body); font-size: 16px;">Kami memahami bahwa setiap jam truk berhenti berarti kerugian. Karena itu TRAKPART fokus pada tiga hal: produk original, stok yang lengkap, dan layanan yang cepat.</p>
+      <div class="feature-list">
+        <div class="feature"><span class="feature-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l7 3v5c0 4.4-3 7.9-7 10-4-2.1-7-5.6-7-10V6z"/><path d="M9.2 12.2l2 2 3.6-3.8"/></svg></span><div><h3>Produk Original &amp; Bergaransi</h3><p>Setiap item dilengkapi garansi resmi dan dapat ditelusuri nomor part-nya.</p></div></div>
+        <div class="feature"><span class="feature-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4z"/><path d="M4 8v8l8 4 8-4V8"/><path d="M12 12v8"/></svg></span><div><h3>Stok Lengkap Satu Atap</h3><p>Lebih dari 12.000 item untuk berbagai merek truk dan trailer.</p></div></div>
+        <div class="feature"><span class="feature-ico"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.7 6.3a4 4 0 0 0-5.2 5.2L4 17l3 3 5.5-5.5a4 4 0 0 0 5.2-5.2l-2.5 2.5-2.5-2.5z"/></svg></span><div><h3>Dukungan Teknisi</h3><p>Tim teknisi siap membantu identifikasi part dan konsultasi pemasangan.</p></div></div>
+      </div>
+      <div class="stats-row">
+        <div class="stat"><strong>300+</strong><span>Pelanggan</span></div>
+        <div class="stat"><strong>98%</strong><span>Kepuasan</span></div>
+        <div class="stat"><strong>1-3</strong><span>Hari Kirim</span></div>
+      </div>
     </div>
-  </footer>
+  </div>
+</section>
 
-  <script>
-    // Data Produk dari referensi PDF
-    const products = [
-      {
-        id: 1,
-        icon: "🚚",
-        name: "Cantilever Bogie Suspension",
-        partNo: "BYF0217",
-        category: "Trailer & Axle",
-        desc: "Suspensi bogie tugas berat untuk semi trailer dan truck beam axle dengan kapasitas beban hingga 80 Ton.",
-        specs: {
-          "Max Payload": "80 Ton",
-          "Material": "American Standard SAE1527",
-          "Brake Size": "420 x 220 mm",
-          "Track": "3500 mm",
-          "P.C.D": "335 mm",
-          "Sertifikasi": "IATF, ISO 9001"
-        }
-      },
-      {
-        id: 2,
-        icon: "🚛",
-        name: "Brake Lining & Brake Shoe",
-        partNo: "BL-HD-420",
-        category: "Truck & Brake",
-        desc: "Kampas rem tugas berat dengan daya cengkeram tinggi dan ketahanan panas maksimal untuk beban berton-ton.",
-        specs: {
-          "Aplikasi": "Truck & Semi Trailer Axle",
-          "Ukuran": "420 x 220 mm (Standar OEM)",
-          "Material": "Non-Asbestos Heavy Duty"
-        }
-      },
-      {
-        id: 3,
-        icon: "🚛",
-        name: "Slack Adjuster 3 Hole",
-        partNo: "SA-3H-STD",
-        category: "Truck & Brake",
-        desc: "Pengatur celah rem 3 lubang presisi tinggi untuk menjaga keamanan dan stabilitas pengereman trailer.",
-        specs: {
-          "Tipe": "Manual / Automatic 3 Hole",
-          "Aplikasi": "Trailer Axle & Heavy Truck",
-          "Material": "Forged Alloy Steel"
-        }
-      },
-      {
-        id: 4,
-        icon: "⚙️",
-        name: "Engine Cooling & Drive Parts",
-        partNo: "ENG-CL-001",
-        category: "Engine",
-        desc: "Komponen sistem pendingin mesin, belt, dan tensioner untuk menjaga suhu kerja mesin tetap stabil di medan berat.",
-        specs: {
-          "Kategori": "Engine & Cooling System",
-          "Kualitas": "OE Matching Quality",
-          "Merek Pendukung": "Mahle, Optibelt, Dayco"
-        }
-      },
-      {
-        id: 5,
-        icon: "🛢️",
-        name: "Heavy Duty Oil & Fuel Filter",
-        partNo: "FLT-HD-88",
-        category: "Filter",
-        desc: "Elemen filtrasi efisiensi tinggi untuk menyaring kontaminan oli dan bahan bakar guna mencegah downtime armada.",
-        specs: {
-          "Aplikasi": "Commercial Truck & Heavy Equipment",
-          "Merek Pendukung": "Hengst, Mahle, Bosch",
-          "Standar": "High Filtration Efficiency"
-        }
-      },
-      {
-        id: 6,
-        icon: "🔘",
-        name: "Tapered Roller Bearing",
-        partNo: "518445/10",
-        category: "Bearing",
-        desc: "Bearing hub roda trailer untuk beban radial dan aksial tinggi dengan putaran halus dan umur pakai panjang.",
-        specs: {
-          "Tipe": "518445/10",
-          "Aplikasi": "Trailer Hub & Axle Assembly",
-          "Material": "Hardened Bearing Steel"
-        }
-      },
-      {
-        id: 7,
-        icon: "🔘",
-        name: "Tapered Roller Bearing 32222",
-        partNo: "32222",
-        category: "Bearing",
-        desc: "Bearing seri 32222 standar industri untuk axle trailer Amerika/Eropa dan kendaraan niaga berat.",
-        specs: {
-          "Tipe": "32222 (Tersedia juga 32314)",
-          "Aplikasi": "Heavy Duty Wheel Hub",
-          "Kualitas": "Precision Industrial Grade"
-        }
-      },
-      {
-        id: 8,
-        icon: "🛡️",
-        name: "Repair Kit for Camshaft",
-        partNo: "RK-CAM-01",
-        category: "Seal & Kit",
-        desc: "Paket lengkap perbaikan camshaft rem trailer termasuk bushing, seal, snap ring, baut, dan mur.",
-        specs: {
-          "Isi Paket": "Bushing, Seal, Washer, Bolt & Nut",
-          "Aplikasi": "Trailer Brake Camshaft",
-          "Kompatibilitas": "American & Europe Series"
-        }
-      },
-      {
-        id: 9,
-        icon: "🛡️",
-        name: "Oil Seal, Carrier & Hub Cap O-Ring",
-        partNo: "SL-HC-100",
-        category: "Seal & Kit",
-        desc: "Seal carrier, dust cover, dan hub cap dilengkapi O-ring untuk mencegah kebocoran pelumas dan masuknya debu.",
-        specs: {
-          "Komponen": "Seal Carrier, Dust Cover, Hub Cap",
-          "Aplikasi": "Trailer Axle Sealing System",
-          "Ketahanan": "Tahan panas & gesekan tinggi"
-        }
-      }
-    ];
-
-    let currentCategory = 'Semua';
-
-    function switchTab(tabId) {
-      document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
-
-      document.getElementById(tabId).classList.add('active');
-      const activeBtn = document.querySelector(`.tab-btn[data-tab="${tabId}"]`);
-      if (activeBtn) activeBtn.classList.add('active');
-
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    }
-
-    function jumpToCategory(category) {
-      switchTab('produk');
-      const buttons = document.querySelectorAll('.filter-btn');
-      buttons.forEach(b => {
-        b.classList.toggle('active', b.textContent === category);
-      });
-      currentCategory = category;
-      renderProducts();
-    }
-
-    function filterProducts(category, btn) {
-      currentCategory = category;
-      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      renderProducts();
-    }
-
-    function renderProducts() {
-      const grid = document.getElementById('productGrid');
-      const keyword = (document.getElementById('searchBox').value || '').toLowerCase();
-
-      const filtered = products.filter(p => {
-        const matchCat = currentCategory === 'Semua' || p.category === currentCategory;
-        const matchText = p.name.toLowerCase().includes(keyword) ||
-                          p.partNo.toLowerCase().includes(keyword) ||
-                          p.desc.toLowerCase().includes(keyword);
-        return matchCat && matchText;
-      });
-
-      if (filtered.length === 0) {
-        grid.innerHTML = `<p style="grid-column: 1 / -1; text-align:center; padding: 20px;">Produk tidak ditemukan. Coba kata kunci atau kategori lain.</p>`;
-        return;
-      }
-
-      grid.innerHTML = filtered.map(p => `
-        <div class="card">
-          <div>
-            <div class="card-icon">${p.icon}</div>
-            <h3>${p.name}</h3>
-            <div class="card-meta"><strong>Kategori:</strong> ${p.category} | <strong>Part No:</strong> ${p.partNo}</div>
-            <p>${p.desc}</p>
-          </div>
-          <div style="display:flex; gap:8px; flex-wrap:wrap;">
-            <button class="btn" onclick="openModal(${p.id})" style="padding:7px 14px; font-size:0.86rem;">Detail Spesifikasi</button>
-            <button class="btn btn-secondary" onclick="requestQuote('${p.name} (${p.partNo})', '${p.category}')" style="padding:7px 14px; font-size:0.86rem;">Tanya Harga</button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    function openModal(id) {
-      const p = products.find(item => item.id === id);
-      if (!p) return;
-
-      const rows = Object.entries(p.specs).map(([k, v]) => `
-        <tr><th>${k}</th><td>${v}</td></tr>
-      `).join('');
-
-      document.getElementById('modalBody').innerHTML = `
-        <h2 style="margin-bottom:6px; padding-right:40px;">${p.icon} ${p.name}</h2>
-        <p style="margin-bottom:12px;"><strong>Part No:</strong> ${p.partNo} &nbsp;|&nbsp; <strong>Kategori:</strong> ${p.category}</p>
-        <p style="margin-bottom:14px;">${p.desc}</p>
-        <table>
-          <thead><tr><th colspan="2">Spesifikasi Teknis</th></tr></thead>
-          <tbody>${rows}</tbody>
-        </table>
-        <div style="margin-top:18px; display:flex; gap:10px; flex-wrap:wrap;">
-          <button class="btn" onclick="forceCloseModal(); requestQuote('${p.name} (${p.partNo})', '${p.category}')">Minta Penawaran (RFQ)</button>
-          <button class="btn btn-secondary" onclick="forceCloseModal()">Tutup</button>
-        </div>
-      `;
-      document.getElementById('productModal').classList.add('show');
-    }
-
-    function closeModal(e) {
-      if (e.target.id === 'productModal') forceCloseModal();
-    }
-
-    function forceCloseModal() {
-      document.getElementById('productModal').classList.remove('show');
-    }
-
-    function requestQuote(itemName, category) {
-      switchTab('kontak');
-      document.getElementById('kategori').value = category;
-      document.getElementById('pesan').value = `Halo, saya ingin meminta penawaran harga dan ketersediaan stok untuk:\n- Produk: ${itemName}\n- Jumlah: `;
-      document.getElementById('pesan').focus();
-    }
-
-    function submitRFQ(e) {
-      e.preventDefault();
-      const nama = document.getElementById('nama').value.trim();
-      const status = document.getElementById('rfqStatus');
-      status.textContent = `Terima kasih, ${nama}! Form RFQ Anda sudah siap. Untuk versi GitHub Pages statis, silakan hubungkan form ini ke Formspree atau WhatsApp API agar terkirim otomatis.`;
-      e.target.reset();
-    }
-
-    // Inisialisasi awal
-    renderProducts();
-  </script>
+<section class="section">
+  <div class="container">
+    <div class="section-head center reveal">
+      <span class="eyebrow"><span class="dot"></span> Merek Ternama</span>
+      <h2>Produk dari Merek yang Sudah Terbukti</h2>
+      <p>Kami bekerja sama dengan pabrikan dan distributor resmi untuk memastikan setiap produk yang kami kirim sesuai standar.</p>
+    </div>
+    <div class="brand-strip reveal"><a class="brand-tile" href="brand.html">
+          <span class="brand-mark">FG</span>
+          <strong>Fleetguard</strong>
+          <span>Filter</span>
+        </a><a class="brand-tile" href="brand.html">
+          <span class="brand-mark">DO</span>
+          <strong>Donaldson</strong>
+          <span>Filter</span>
+        </a><a class="brand-tile" href="brand.html">
+          <span class="brand-mark">SKF</span>
+          <strong>SKF</strong>
+          <span>Bearing</span>
+        </a><a class="brand-tile" href="brand.html">
+          <span class="brand-mark">NTN</span>
+          <strong>NTN</strong>
+          <span>Bearing</span>
+        </a><a class="brand-tile" href="brand.html">
+          <span class="brand-mark">NSK</span>
+          <strong>NSK</strong>
+          <span>Bearing</span>
+        </a><a class="brand-tile" href="brand.html">
+          <span class="brand-mark">BS</span>
+          <strong>Bosch</strong>
+          <span>Rem</span>
+        </a><a class="brand-tile" href="brand.html">
+          <span class="brand-mark">MA</span>
+          <strong>Mahle</strong>
+          <span>Filter</span>
+        </a><a class="brand-tile" href="brand.html">
+          <span class="brand-mark">DN</span>
+          <strong>Denso</strong>
+          <span>Kelistrikan</span>
+        </a><a class="brand-tile" href="brand.html">
+          <span class="brand-mark">GT</span>
+          <strong>Gates</strong>
+          <span>Belt</span>
+        </a><a class="brand-tile" href="brand.html">
+          <span class="brand-mark">MD</span>
+          <strong>Mobil Delvac</strong>
+          <span>Pelumas</span>
+        </a></div>
+    <div class="text-center" style="margin-top: 28px;"><a class="btn btn-outline" href="brand.html">Lihat Semua Merek <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+  </div>
+</section>
+<section class="section section-tight">
+  <div class="container">
+    <div class="cta-band reveal">
+      <div><h2>Butuh Suku Cadang Sekarang?</h2><p>Kirim nomor part atau foto komponen, tim kami bantu cek stok dan kirim penawaran di hari yang sama.</p></div>
+      <div class="cta-actions"><a class="btn btn-white" href="contact.html">Chat WhatsApp</a><a class="btn btn-ghost-white" href="product.html">Lihat Katalog</a></div>
+    </div>
+  </div>
+</section></main><div class="social-float" aria-label="Media sosial TRAKPART">
+  <a class="social-link" href="#" data-label="Instagram" aria-label="Instagram TRAKPART"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12s.014 3.668.072 4.948c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948-.073-3.25-.014-3.688-.072-4.948-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+  <a class="social-link" href="#" data-label="TikTok" aria-label="TikTok TRAKPART"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.83-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+  <a class="social-link" href="#" data-label="WhatsApp" aria-label="WhatsApp TRAKPART" data-wa><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.891 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+  <a class="social-link" href="mailto:sales@trakpart.co.id" data-label="Email" aria-label="Email TRAKPART"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5L12 12l8.5-5.5"/></svg></a>
+</div><footer class="site-footer">
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="brand" href="index.html" aria-label="TRAKPART - Beranda">
+        <span class="brand-logo"><span>TP</span></span>
+        <span class="brand-text"><strong>TRAKPART</strong><small>Spare Parts</small></span>
+      </a>
+      <p>Supplier suku cadang truk, trailer, mesin, filter, dan bearing untuk kebutuhan armada komersial dan industri di seluruh Indonesia.</p>
+      <div class="footer-social">
+        <a href="#" aria-label="Instagram"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12s.014 3.668.072 4.948c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948-.073-3.25-.014-3.688-.072-4.948-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg></a>
+        <a href="#" aria-label="TikTok"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.83-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg></a>
+        <a href="#" aria-label="WhatsApp" data-wa><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.297-.347.446-.52.149-.174.198-.298.297-.497.1-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.891 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></a>
+        <a href="mailto:sales@trakpart.co.id" aria-label="Email"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5L12 12l8.5-5.5"/></svg></a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h3>Navigasi</h3>
+      <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="about.html">About Us</a></li>
+        <li><a href="brand.html">Brand</a></li>
+        <li><a href="product.html">Product</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="contact.html">Contact</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Kategori</h3>
+      <ul>
+        <li><a href="product.html?cat=spare-truk">Spare Truk</a></li>
+        <li><a href="product.html?cat=trailer">Trailer</a></li>
+        <li><a href="product.html?cat=mesin">Mesin / Engine</a></li>
+        <li><a href="product.html?cat=filter">Filter</a></li>
+        <li><a href="product.html?cat=bearing">Bearing</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h3>Kontak</h3>
+      <ul>
+        <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s7-6.1 7-11a7 7 0 1 0-14 0c0 4.9 7 11 7 11z"/><circle cx="12" cy="10" r="2.6"/></svg><span>Jl. Raya Industri No. 88, Cikarang, Bekasi 17530, Jawa Barat</span></li>
+        <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h3l2 5-2.5 1.5a11 11 0 0 0 5 5L15 12l5 2v3a3 3 0 0 1-3 3A15 15 0 0 1 3 6a3 3 0 0 1 3-3z"/></svg><a href="tel:+622188881234">(021) 8888 1234</a></li>
+        <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M3.5 6.5L12 12l8.5-5.5"/></svg><a href="mailto:sales@trakpart.co.id">sales@trakpart.co.id</a></li>
+        <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg><span>Senin – Sabtu, 08.00 – 17.00 WIB</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="container">
+      <p>© <span data-year>2026</span> PT Trakpart Sejahtera. Seluruh hak cipta dilindungi.</p>
+      <p><a href="product.html">Katalog Produk</a> · <a href="contact.html">Kontak</a> · <a href="brand.html">Merek</a></p>
+    </div>
+  </div>
+</footer>
+<script src="assets/js/data.js"></script>
+<script src="assets/js/main.js"></script>
 </body>
 </html>

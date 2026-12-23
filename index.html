@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DESBEST ORIGINAL PARTS</title><meta name="description" content="Sparepart truk trailer engine filter bearing original. JOST KZ101601 Kingpin 3.5 inch JSK 38 50 52.">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div class="logo">DESBEST<span>ORIGINAL PARTS</span></div><nav id="nav"></nav></header>
+<section id="home" class="active"><div class="hero"><div><h1>Sparepart Truk & Trailer Original</h1>
+<p>Supplier sparepart <b>truk, trailer, engine, filter, dan bearing</b>.</p>
+<a class="btn" href="#" onclick="show('product');return false">Lihat Product</a>
+<a class="btn wa" href="https://wa.me/62895801659933" target="_blank">Chat WhatsApp</a></div>
+<div class="frame"><img src="images/hero.webp"></div></div><div class="grid" id="cats"></div></section>
+<section id="about"><h2>About Us</h2><div class="hero"><div><p><b>DESBEST ORIGINAL PARTS</b> melayani fifth wheel, kingpin, landing gear, rem, engine, filter, dan bearing.</p></div>
+<div class="frame"><img src="images/trailer.webp"></div></div></section>
+<section id="brand"><h2>Brand</h2><div class="grid" id="brands"></div></section>
+<section id="product"><h2>Product</h2><input id="search" placeholder="Cari part number..." oninput="render()">
+<div class="filters" id="filters"></div><div class="grid" id="products"></div></section>
+<section id="detail"><button class="btn" onclick="show('product')">← Kembali ke Product</button><div id="detailBox" style="margin-top:25px"></div></section>
+<section id="services"><h2>Services</h2><div class="grid" id="servicesBox"></div></section>
+<section id="contact"><h2>Contact</h2><p><b>WhatsApp:</b> 0895801659933<br><b>Instagram:</b> @desbest_id<br><b>Link:</b> lynk.id/desbest</p>
+<input id="nama" placeholder="Nama / Perusahaan"><input id="part" placeholder="Part Number"><textarea id="pesan" placeholder="Pesan"></textarea>
+<button class="btn wa" onclick="kirimWA()">Kirim via WhatsApp</button></section>
+<div class="float"><a class="ig" href="https://instagram.com/desbest_id" target="_blank">IG</a>
+<a class="tt" href="https://www.tiktok.com/@desbest_id" target="_blank">TT</a>
+<a class="wa2" href="https://wa.me/62895801659933" target="_blank">✆</a>
+<a class="mail" href="mailto:desbest.id@gmail.com">✉</a></div>
+<footer><b>DESBEST ORIGINAL PARTS</b><br>WA 0895801659933 | IG @desbest_id | lynk.id/desbest</footer>
+<script src="data.js"></script><script>
+// gabung data dari data.js + data tambahan dari admin (tersimpan di browser ini)
+let extra=JSON.parse(localStorage.getItem('desbest_extra')||'{"products":[],"brands":[]}');
+let allProducts=[...PRODUCTS,...extra.products], allBrands=[...new Set([...BRANDS,...extra.brands])];
+const menus=[['home','Home'],['about','About Us'],['brand','Brand'],['product','Product'],['services','Services'],['contact','Contact']];
+menus.forEach(([id,label])=>{let b=document.createElement('button');b.textContent=label;b.id='tab-'+id;b.onclick=()=>show(id);nav.appendChild(b)});
+function show(id){document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));document.getElementById(id).classList.add('active');
+menus.forEach(([m])=>document.getElementById('tab-'+m).classList.toggle('active',m===id||(id==='detail'&&m==='product')));scrollTo(0,0)} show('home');
+const cats=['Spare Truk','Trailer','Engine','Filter','Bearing'];
+catsBox=document.getElementById('cats');catsBox.innerHTML=cats.map(c=>`<div class="card click" onclick="filterCat('${c}')"><h3>${c}</h3><p>Klik lihat produk</p></div>`).join('');
+brands.innerHTML=allBrands.map(b=>`<div class="card"><h3>${b}</h3><p>Original parts</p></div>`).join('');
+let activeCat='Semua';
+function filterCat(c){activeCat=c;show('product');render()}
+function render(){filters.innerHTML=['Semua',...cats].map(c=>`<button class="${c===activeCat?'active':''}" onclick="filterCat('${c}')">${c}</button>`).join('');
+let q=search.value.toLowerCase();let list=allProducts.filter(p=>(activeCat==='Semua'||p.cat===activeCat)&&(p.name+' '+p.code+' '+p.brand).toLowerCase().includes(q));
+products.innerHTML=list.map(p=>`<div class="card click" onclick="detail(${allProducts.indexOf(p)})"><img src="${p.img}"><h3>${p.name}</h3><b>${p.code}</b><p>${p.brand} • ${p.cat}</p></div>`).join('')||'<p>Tidak ditemukan.</p>'}
+render();
+function detail(i){let p=allProducts[i];let specs=(p.spec||'').split('|').map(s=>s.trim()).filter(Boolean).map(s=>{let a=s.split(':');return `<tr><td>${a[0]||''}</td><td>${a.slice(1).join(':')||''}</td></tr>`}).join('');
+detailBox.innerHTML=`<div class="hero"><div class="frame"><img src="${p.img}"></div><div><h2>${p.name}</h2><p><b>${p.code}</b></p><p>${p.desc||''}</p>
+<table><tr><td>Part Number</td><td>${p.code}</td></tr><tr><td>Brand</td><td>${p.brand}</td></tr><tr><td>Kategori</td><td>${p.cat}</td></tr>${specs}</table>
+<a class="btn wa" target="_blank" href="https://wa.me/62895801659933?text=${encodeURIComponent('Halo Desbest, tanya harga '+p.name+' '+p.code)}">Tanya Harga via WhatsApp</a></div></div>`;show('detail')}
+servicesBox.innerHTML=[['Konsultasi Part Number','Kirim foto/part number, kami bantu identifikasi.'],['Sourcing Part Langka','Carikan part sulit.'],['Quotation Fleet','Penawaran untuk perusahaan & workshop.'],['Pengiriman','Kirim seluruh Indonesia.']].map(s=>`<div class="card"><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join('');
+function kirimWA(){open('https://wa.me/62895801659933?text='+encodeURIComponent(`Halo Desbest, saya ${nama.value}. Cari part: ${part.value}. ${pesan.value}`),'_blank')}
+</script></body></html>

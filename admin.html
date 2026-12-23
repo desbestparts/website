@@ -1,0 +1,81 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin Desbest - Upload Otomatis ke GitHub</title><link rel="stylesheet" href="style.css"></head><body>
+<header><div class="logo">DESBEST<span>ADMIN - AUTO UPLOAD GITHUB</span></div><nav><a href="index.html">← Website</a></nav></header>
+<section class="active" style="display:block">
+<h2>🔑 1. Koneksi GitHub (sekali saja)</h2>
+<div class="card">
+<label>Username GitHub</label><input id="ghUser" placeholder="Contoh: desbest_id">
+<label>Nama Repository</label><input id="ghRepo" placeholder="Contoh: desbest-website">
+<label>Branch</label><input id="ghBranch" value="main">
+<label>GitHub Token (rahasia, jangan dibagikan ke siapa pun)</label><input id="ghToken" type="password" placeholder="github_pat_...">
+<button class="btn" onclick="saveConn()">💾 Simpan Koneksi di Browser Ini</button>
+<p id="connStatus"></p>
+<p><b>Cara buat token:</b> GitHub → foto profil → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token → Repository access: pilih repo website ini saja → Permissions: <b>Contents = Read and write</b> → Generate → copy tokennya ke sini.</p>
+</div>
+
+<h2 style="margin-top:40px">➕ 2. Tambah Product + Detail + Images</h2>
+<div class="card">
+<label>Nama Product *</label><input id="pname" placeholder="Kingpin 3.5 Inch">
+<label>Part Number *</label><input id="pcode" placeholder="JOST KZ101601">
+<label>Brand</label><select id="pbrand"></select>
+<label>Kategori</label><select id="pcat"><option>Spare Truk</option><option>Trailer</option><option>Engine</option><option>Filter</option><option>Bearing</option></select>
+<label>Gambar Product</label><input type="file" id="pimg" accept="image/*"><img id="preview"><p id="imgname"></p>
+<label>Deskripsi Detail</label><textarea id="pdesc"></textarea>
+<label>Spesifikasi (pisah pakai | )</label><textarea id="pspec" placeholder="Ukuran: 3.5 inch | Aplikasi: JSK 38/50/52"></textarea>
+<button class="btn wa" id="btnAdd" onclick="addProduct()">🚀 Tambah Product + Upload Gambar Otomatis ke GitHub</button>
+<p id="status"></p></div>
+
+<h2 style="margin-top:40px">➕ 3. Tambah Brand</h2>
+<div class="card"><label>Nama Brand Baru</label><input id="bname" placeholder="HOLLAND">
+<button class="btn" onclick="addBrand()">✔ Tambah Brand + Update GitHub</button></div>
+</section>
+<script src="data.js"></script><script>
+let extra=JSON.parse(localStorage.getItem('desbest_extra')||'{"products":[],"brands":[]}');
+let conn=JSON.parse(localStorage.getItem('desbest_gh')||'{}');
+ghUser.value=conn.user||'';ghRepo.value=conn.repo||'';ghBranch.value=conn.branch||'main';ghToken.value=conn.token||'';
+let imgBase64='',imgFileName='';
+function saveConn(){conn={user:ghUser.value.trim(),repo:ghRepo.value.trim(),branch:ghBranch.value.trim()||'main',token:ghToken.value.trim()};
+localStorage.setItem('desbest_gh',JSON.stringify(conn));connStatus.innerHTML='✅ Koneksi tersimpan di browser ini saja.'}
+function allBrands(){return [...new Set([...BRANDS,...extra.brands])]}
+function draw(){pbrand.innerHTML=allBrands().map(b=>`<option>${b}</option>`).join('')} draw();
+pimg.onchange=e=>{let f=e.target.files[0];if(!f)return;
+imgFileName=(pcode.value||pname.value||'product').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.'+f.name.split('.').pop().toLowerCase();
+let r=new FileReader();r.onload=()=>{imgBase64=r.result.split(',')[1];preview.src=r.result;preview.style.display='block';
+imgname.innerHTML='Akan otomatis upload ke: <b>images/'+imgFileName+'</b>'};r.readAsDataURL(f)};
+
+async function ghPut(path,base64Content,message){
+  let url=`https://api.github.com/repos/${conn.user}/${conn.repo}/contents/${path}`;
+  let sha=null;
+  let g=await fetch(url+'?ref='+conn.branch,{headers:{Authorization:'Bearer '+conn.token,Accept:'application/vnd.github+json'}});
+  if(g.ok){sha=(await g.json()).sha}
+  let body={message,content:base64Content,branch:conn.branch}; if(sha)body.sha=sha;
+  let r=await fetch(url,{method:'PUT',headers:{Authorization:'Bearer '+conn.token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error(path+': '+(await r.text()).slice(0,300));
+  return r.json();
+}
+function toB64(str){return btoa(unescape(encodeURIComponent(str)))}
+async function pushData(){
+  let txt='// DATA DESBEST - auto update dari admin.html\nconst BRANDS='+JSON.stringify(allBrands())+';\nconst PRODUCTS='+JSON.stringify([...PRODUCTS,...extra.products],null,1)+';\n';
+  await ghPut('data.js',toB64(txt),'Update data product/brand dari admin');
+}
+function checkConn(){saveConn();if(!conn.user||!conn.repo||!conn.token)throw new Error('Isi Username, Repository, dan Token GitHub dulu di bagian 1.')}
+async function addProduct(){
+  try{checkConn();if(!pname.value||!pcode.value)return alert('Nama dan Part Number wajib');
+  btnAdd.disabled=true;status.innerHTML='⏳ Upload ke GitHub...';
+  let imgPath='images/hero.webp';
+  if(imgBase64){imgPath='images/'+imgFileName;await ghPut(imgPath,imgBase64,'Upload gambar '+imgFileName);status.innerHTML='✅ Gambar masuk '+imgPath+', update data...'}
+  extra.products.push({name:pname.value,code:pcode.value,brand:pbrand.value,cat:pcat.value,img:imgPath,desc:pdesc.value,spec:pspec.value});
+  localStorage.setItem('desbest_extra',JSON.stringify(extra));
+  await pushData();
+  status.innerHTML='🎉 BERHASIL! Product + gambar sudah di GitHub. Tunggu 1 menit, refresh website.';
+  }catch(e){status.innerHTML='❌ Gagal: '+e.message}
+  btnAdd.disabled=false;
+}
+async function addBrand(){
+  try{checkConn();let b=bname.value.trim().toUpperCase();if(!b)return;
+  if(!allBrands().includes(b))extra.brands.push(b);
+  localStorage.setItem('desbest_extra',JSON.stringify(extra));draw();
+  await pushData();alert('Brand '+b+' berhasil ditambah ke GitHub');bname.value='';
+  }catch(e){alert('Gagal: '+e.message)}
+}
+</script></body></html>

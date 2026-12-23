@@ -78,7 +78,7 @@ const PRODUCTS=[
   "code": "KZ1016-01",
   "brand": "JOST",
   "cat": "Trailer",
-  "img": "images/kz1016-01.png",
+  "img": "images/kingpin.png",
   "desc": "KING PIN 3.5 INC JSK 38, JSK 50, JSK 52",
   "spec": "KING PIN 3.5 INC | JSK 38, JSK 50, JSK 52 | BARU"
  }

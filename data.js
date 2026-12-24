@@ -2,11 +2,38 @@
 const BRANDS=["JOST","SAF-HOLLAND","BPW","WABCO","KNORR-BREMSE","SKF","TIMKEN","FLEETGUARD","DONALDSON","MANN-FILTER"];
 const PRODUCTS=[
  {
+  "name": "Kingpin 3.5 Inch",
+  "code": "JOST KZ101601",
+  "brand": "JOST",
+  "cat": "Trailer",
+  "img": "images/trailer.webp",
+  "desc": "Kingpin 3.5 inch untuk fifth wheel JSK 38, JSK 50, JSK 52.",
+  "spec": "Ukuran: 3.5 inch | Aplikasi: JSK 38/50/52 | Kondisi: Baru Original"
+ },
+ {
+  "name": "Socket Head Bolt",
+  "code": "SK2421-08",
+  "brand": "JOST",
+  "cat": "Trailer",
+  "img": "images/hero.webp",
+  "desc": "Socket head bolt untuk fifth wheel.",
+  "spec": "Kondisi: Baru Original"
+ },
+ {
+  "name": "Wearing",
+  "code": "SK2421-56",
+  "brand": "JOST",
+  "cat": "Trailer",
+  "img": "images/hero.webp",
+  "desc": "Wearing part fifth wheel.",
+  "spec": "Kondisi: Baru Original"
+ },
+ {
   "name": "Lock Jaw",
   "code": "SK8301-005",
   "brand": "JOST",
   "cat": "Trailer",
-  "img": "images/sk8301-005.png",
+  "img": "images/sk8301-005.jfif",
   "desc": "Lock jaw pengunci kingpin.",
   "spec": "Kondisi: Baru Original"
  },
@@ -45,5 +72,14 @@ const PRODUCTS=[
   "img": "images/filter-bearing.webp",
   "desc": "Bearing roda trailer dan truk.",
   "spec": "Kondisi: Baru Original"
+ },
+ {
+  "name": "LACTH CORD",
+  "code": "SK3521-02",
+  "brand": "JOST",
+  "cat": "Trailer",
+  "img": "images/sk3521-02.jpg",
+  "desc": "",
+  "spec": ""
  }
 ];

@@ -1,4 +1,4 @@
-// DATA DESBEST - auto update dari admin.html
+// DATA DESBEST
 const BRANDS=["JOST","SAF-HOLLAND","BPW","WABCO","KNORR-BREMSE","SKF","TIMKEN","FLEETGUARD","DONALDSON","MANN-FILTER"];
 const PRODUCTS=[
  {
@@ -72,15 +72,6 @@ const PRODUCTS=[
   "img": "images/filter-bearing.webp",
   "desc": "Bearing roda trailer dan truk.",
   "spec": "Kondisi: Baru Original"
- },
- {
-  "name": "KING PIN 3.5 INC JSK 38, JSK 50, JSK 52",
-  "code": "KZ1016-01",
-  "brand": "JOST",
-  "cat": "Trailer",
-  "img": "images/kz1016-01.png",
-  "desc": "KING PIN 3.5 INC JSK 38, JSK 50, JSK 52",
-  "spec": "KING PIN 3.5 INC | JSK 38, JSK 50, JSK 52 | BARU"
  },
  {
   "name": "LACTH CORD",

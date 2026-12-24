@@ -1,0 +1,48 @@
+<!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Katalog JOST Fifth Wheel - DESBEST ORIGINAL PARTS</title>
+<meta name="description" content="Katalog parts JOST Fifth Wheel JSK38 JSK38G JSK50 JSK52 kingpin 3.5 inch. SK8301-005 SK2421-08 SK2421-56 KZ1016-01.">
+<link rel="stylesheet" href="style.css">
+<style>
+.wrap{max-width:1250px;margin:auto;padding:40px 5%}
+.tblwrap{overflow-x:auto;border:3px solid #006EC0;border-radius:16px;box-shadow:0 12px 26px rgba(0,0,0,.2);background:#fff}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th{background:#006EC0;color:#fff;padding:14px;text-align:left}
+td{padding:11px 14px;border-bottom:1px solid #d9ecf8;vertical-align:top}
+tr:hover td{background:#eef7fd}
+.pn{font-weight:900;color:#006EC0;white-space:nowrap}
+.app{display:inline-block;background:#006EC0;color:#fff;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:bold;white-space:nowrap}
+.wabtn{background:#25D366;color:#fff;text-decoration:none;padding:7px 12px;border-radius:20px;font-weight:bold;font-size:13px;white-space:nowrap;box-shadow:0 4px 10px rgba(0,0,0,.2)}
+</style></head><body>
+<header><div class="logo">DESBEST<span>ORIGINAL PARTS</span></div>
+<nav><a href="index.html">← Home</a><a href="index.html">Product</a><a href="admin.html">Admin</a></nav></header>
+<div class="wrap">
+<h1 style="font-size:38px">Katalog JOST Fifth Wheel</h1>
+<p>Parts khusus <b>JOST Fifth Wheel JSK38, JSK38G, JSK50, JSK52 & Kingpin 3.5"</b>. Cari part number / interchange, atau filter berdasarkan aplikasi. Klik <b>Tanya Harga</b> untuk chat WhatsApp.</p>
+<input id="q" placeholder="🔍 Cari: SK8301-005 / VRJS04 / lock jaw / king pin..." oninput="render()">
+<div class="filters" id="filters"></div>
+<p id="count"></p>
+<div class="tblwrap"><table><thead><tr>
+<th>No</th><th>Part Number</th><th>Interchange</th><th>Description</th><th>Aplikasi</th><th></th>
+</tr></thead><tbody id="tbody"></tbody></table></div>
+</div>
+<div class="float"><a class="ig" href="https://instagram.com/desbest_id" target="_blank">IG</a>
+<a class="tt" href="https://www.tiktok.com/@desbest_id" target="_blank">TT</a>
+<a class="wa2" href="https://wa.me/62895801659933" target="_blank">✆</a>
+<a class="mail" href="mailto:desbest.id@gmail.com">✉</a></div>
+<footer><b>DESBEST ORIGINAL PARTS</b><br>WA 0895801659933 | IG @desbest_id | lynk.id/desbest</footer>
+<script src="katalog-data.js"></script><script>
+const DATA=KATALOG_JOST;
+let activeApp='Semua';
+const apps=['Semua',...new Set(DATA.map(r=>r[3]))];
+function render(){
+ document.getElementById('filters').innerHTML=apps.map(a=>'<button class="'+(a===activeApp?'active':'')+'" onclick="activeApp=\''+a+'\';render()">'+a+'</button>').join('');
+ let q=document.getElementById('q').value.toLowerCase();
+ let list=DATA.filter(r=>(activeApp==='Semua'||r[3]===activeApp)&&r.join(' ').toLowerCase().includes(q));
+ document.getElementById('count').innerHTML='Menampilkan <b>'+list.length+'</b> dari '+DATA.length+' parts';
+ document.getElementById('tbody').innerHTML=list.map((r,i)=>{
+  let wa='https://wa.me/62895801659933?text='+encodeURIComponent('Halo Desbest, tanya harga JOST '+r[0]+' '+r[2]+' aplikasi '+r[3]);
+  return '<tr><td>'+(i+1)+'</td><td class="pn">'+r[0]+'</td><td>'+(r[1]||'-')+'</td><td>'+r[2]+'</td><td><span class="app">'+r[3]+'</span></td><td><a class="wabtn" target="_blank" href="'+wa+'">Tanya Harga</a></td></tr>';
+ }).join('')||'<tr><td colspan="6">Tidak ditemukan. Chat WhatsApp, kami bantu carikan.</td></tr>';
+}
+render();
+</script></body></html>

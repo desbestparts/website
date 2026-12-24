@@ -1,81 +1,240 @@
 <!DOCTYPE html><html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Admin Desbest - Upload Otomatis ke GitHub</title><link rel="stylesheet" href="style.css"></head><body>
-<header><div class="logo">DESBEST<span>ADMIN - AUTO UPLOAD GITHUB</span></div><nav><a href="index.html">← Website</a></nav></header>
+<title>Admin Desbest - CRUD Product & Katalog</title><link rel="stylesheet" href="style.css">
+<style>.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.small{padding:8px 14px;font-size:13px}
+.tblwrap{overflow-x:auto;border:3px solid #006EC0;border-radius:14px;box-shadow:0 10px 22px rgba(0,0,0,.18);margin-top:14px}
+table{width:100%;border-collapse:collapse;min-width:700px}th{background:#006EC0;color:#fff;padding:11px;text-align:left}
+td{padding:9px 11px;border-bottom:1px solid #d9ecf8}.thumb{width:64px;height:48px;object-fit:cover;border-radius:8px}
+.tabs button{margin:4px;padding:11px 18px;border-radius:25px;border:2px solid #006EC0;background:#fff;color:#006EC0;font-weight:bold;cursor:pointer}
+.tabs button.active{background:#006EC0;color:#fff}.panel{display:none}.panel.active{display:block}</style></head><body>
+<header><div class="logo">DESBEST<span>ADMIN CRUD</span></div>
+<nav><a href="index.html">Website</a><a href="katalog-jost-fifthwheel.html">Katalog JOST</a></nav></header>
 <section class="active" style="display:block">
-<h2>🔑 1. Koneksi GitHub (sekali saja)</h2>
-<div class="card">
-<label>Username GitHub</label><input id="ghUser" placeholder="Contoh: desbest_id">
-<label>Nama Repository</label><input id="ghRepo" placeholder="Contoh: desbest-website">
+<h2>🔑 Koneksi GitHub</h2><div class="card">
+<label>Username</label><input id="ghUser"><label>Repository</label><input id="ghRepo">
 <label>Branch</label><input id="ghBranch" value="main">
-<label>GitHub Token (rahasia, jangan dibagikan ke siapa pun)</label><input id="ghToken" type="password" placeholder="github_pat_...">
-<button class="btn" onclick="saveConn()">💾 Simpan Koneksi di Browser Ini</button>
-<p id="connStatus"></p>
-<p><b>Cara buat token:</b> GitHub → foto profil → Settings → Developer settings → Personal access tokens → Fine-grained tokens → Generate new token → Repository access: pilih repo website ini saja → Permissions: <b>Contents = Read and write</b> → Generate → copy tokennya ke sini.</p>
-</div>
+<label>Token</label><input id="ghToken" type="password">
+<div class="row"><button type="button" class="btn" id="btnSaveConn">💾 Simpan</button>
+<button type="button" class="btn wa" id="btnTestConn">🔍 Test Koneksi</button></div><p id="connMsg"></p></div>
 
-<h2 style="margin-top:40px">➕ 2. Tambah Product + Detail + Images</h2>
-<div class="card">
-<label>Nama Product *</label><input id="pname" placeholder="Kingpin 3.5 Inch">
-<label>Part Number *</label><input id="pcode" placeholder="JOST KZ101601">
-<label>Brand</label><select id="pbrand"></select>
-<label>Kategori</label><select id="pcat"><option>Spare Truk</option><option>Trailer</option><option>Engine</option><option>Filter</option><option>Bearing</option></select>
-<label>Gambar Product</label><input type="file" id="pimg" accept="image/*"><img id="preview"><p id="imgname"></p>
-<label>Deskripsi Detail</label><textarea id="pdesc"></textarea>
-<label>Spesifikasi (pisah pakai | )</label><textarea id="pspec" placeholder="Ukuran: 3.5 inch | Aplikasi: JSK 38/50/52"></textarea>
-<button class="btn wa" id="btnAdd" onclick="addProduct()">🚀 Tambah Product + Upload Gambar Otomatis ke GitHub</button>
-<p id="status"></p></div>
+<div class="tabs" style="margin:28px 0 6px">
+<button type="button" id="tabProduct" class="active">📦 CRUD Product</button>
+<button type="button" id="tabKatalog">📋 CRUD Katalog JOST</button>
+<button type="button" id="tabBrand">🏷️ CRUD Brand</button></div>
+<p id="globalMsg"></p>
 
-<h2 style="margin-top:40px">➕ 3. Tambah Brand</h2>
-<div class="card"><label>Nama Brand Baru</label><input id="bname" placeholder="HOLLAND">
-<button class="btn" onclick="addBrand()">✔ Tambah Brand + Update GitHub</button></div>
+<div class="panel active" id="panelProduct">
+<h2 id="productFormTitle">➕ Tambah Product</h2><div class="card">
+<input type="hidden" id="pIndex" value="-1">
+<label>Nama Product *</label><input id="pName">
+<label>Part Number *</label><input id="pCode">
+<label>Brand</label><select id="pBrand"></select>
+<label>Kategori</label><select id="pCat"><option>Spare Truk</option><option>Trailer</option><option>Engine</option><option>Filter</option><option>Bearing</option></select>
+<label>Gambar (kosongkan jika edit & gambar tetap)</label><input type="file" id="pImg" accept="image/*">
+<img id="imgPreview" style="max-width:280px;border:3px solid #006EC0;border-radius:12px;display:none;margin-top:8px"><p id="imgMsg"></p>
+<label>Path Gambar Saat Ini</label><input id="pImgPath" placeholder="images/hero.webp">
+<label>Deskripsi Detail</label><textarea id="pDesc"></textarea>
+<label>Spesifikasi (pisah | )</label><textarea id="pSpec"></textarea>
+<div class="row"><button type="button" class="btn wa" id="btnSaveProduct">🚀 Simpan Product ke GitHub</button>
+<button type="button" class="btn" id="btnResetProduct">↺ Batal / Form Baru</button></div>
+<p id="productMsg"></p></div>
+<h2 style="margin-top:34px">Daftar Product</h2>
+<input id="qProduct" placeholder="🔍 Cari product...">
+<div class="tblwrap"><table><thead><tr><th>Gambar</th><th>Product</th><th>Brand/Kategori</th><th>Aksi</th></tr></thead>
+<tbody id="productList"></tbody></table></div></div>
+
+<div class="panel" id="panelKatalog">
+<h2 id="katalogFormTitle">➕ Tambah Katalog JOST</h2><div class="card">
+<input type="hidden" id="kIndex" value="-1">
+<label>Part Number *</label><input id="kPart" placeholder="SK8301-005">
+<label>Interchange</label><input id="kInter" placeholder="VRJS04-...">
+<label>Description *</label><input id="kDesc" placeholder="LOCK JAW">
+<label>Aplikasi</label><select id="kApp"><option>JSK38</option><option>JSK38G</option><option>JSK50</option><option>JSK52</option>
+<option>JSK38 / JSK50</option><option>Kingpin 3.5"</option><option>Fifth Wheel 3.5"</option><option>Fifth Wheel JOST</option></select>
+<div class="row"><button type="button" class="btn wa" id="btnSaveKatalog">🚀 Simpan Katalog ke GitHub</button>
+<button type="button" class="btn" id="btnResetKatalog">↺ Batal / Form Baru</button></div>
+<p id="katalogMsg"></p></div>
+<h2 style="margin-top:34px">Daftar Katalog JOST</h2>
+<input id="qKatalog" placeholder="🔍 Cari part number / interchange / description...">
+<p id="katalogCount"></p>
+<div class="tblwrap"><table><thead><tr><th>Part Number</th><th>Interchange</th><th>Description</th><th>Aplikasi</th><th>Aksi</th></tr></thead>
+<tbody id="katalogList"></tbody></table></div></div>
+
+<div class="panel" id="panelBrand">
+<h2>🏷️ Brand</h2><div class="card">
+<label>Nama Brand Baru</label><input id="bName">
+<button type="button" class="btn wa" id="btnAddBrand">➕ Tambah Brand ke GitHub</button><p id="brandMsg"></p>
+<div id="brandList" class="grid"></div></div></div>
 </section>
-<script src="data.js"></script><script>
-let extra=JSON.parse(localStorage.getItem('desbest_extra')||'{"products":[],"brands":[]}');
-let conn=JSON.parse(localStorage.getItem('desbest_gh')||'{}');
-ghUser.value=conn.user||'';ghRepo.value=conn.repo||'';ghBranch.value=conn.branch||'main';ghToken.value=conn.token||'';
-let imgBase64='',imgFileName='';
-function saveConn(){conn={user:ghUser.value.trim(),repo:ghRepo.value.trim(),branch:ghBranch.value.trim()||'main',token:ghToken.value.trim()};
-localStorage.setItem('desbest_gh',JSON.stringify(conn));connStatus.innerHTML='✅ Koneksi tersimpan di browser ini saja.'}
-function allBrands(){return [...new Set([...BRANDS,...extra.brands])]}
-function draw(){pbrand.innerHTML=allBrands().map(b=>`<option>${b}</option>`).join('')} draw();
-pimg.onchange=e=>{let f=e.target.files[0];if(!f)return;
-imgFileName=(pcode.value||pname.value||'product').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')+'.'+f.name.split('.').pop().toLowerCase();
-let r=new FileReader();r.onload=()=>{imgBase64=r.result.split(',')[1];preview.src=r.result;preview.style.display='block';
-imgname.innerHTML='Akan otomatis upload ke: <b>images/'+imgFileName+'</b>'};r.readAsDataURL(f)};
 
-async function ghPut(path,base64Content,message){
-  let url=`https://api.github.com/repos/${conn.user}/${conn.repo}/contents/${path}`;
-  let sha=null;
-  let g=await fetch(url+'?ref='+conn.branch,{headers:{Authorization:'Bearer '+conn.token,Accept:'application/vnd.github+json'}});
-  if(g.ok){sha=(await g.json()).sha}
-  let body={message,content:base64Content,branch:conn.branch}; if(sha)body.sha=sha;
-  let r=await fetch(url,{method:'PUT',headers:{Authorization:'Bearer '+conn.token,Accept:'application/vnd.github+json','Content-Type':'application/json'},body:JSON.stringify(body)});
-  if(!r.ok)throw new Error(path+': '+(await r.text()).slice(0,300));
-  return r.json();
-}
-function toB64(str){return btoa(unescape(encodeURIComponent(str)))}
-async function pushData(){
-  let txt='// DATA DESBEST - auto update dari admin.html\nconst BRANDS='+JSON.stringify(allBrands())+';\nconst PRODUCTS='+JSON.stringify([...PRODUCTS,...extra.products],null,1)+';\n';
-  await ghPut('data.js',toB64(txt),'Update data product/brand dari admin');
-}
-function checkConn(){saveConn();if(!conn.user||!conn.repo||!conn.token)throw new Error('Isi Username, Repository, dan Token GitHub dulu di bagian 1.')}
-async function addProduct(){
-  try{checkConn();if(!pname.value||!pcode.value)return alert('Nama dan Part Number wajib');
-  btnAdd.disabled=true;status.innerHTML='⏳ Upload ke GitHub...';
-  let imgPath='images/hero.webp';
-  if(imgBase64){imgPath='images/'+imgFileName;await ghPut(imgPath,imgBase64,'Upload gambar '+imgFileName);status.innerHTML='✅ Gambar masuk '+imgPath+', update data...'}
-  extra.products.push({name:pname.value,code:pcode.value,brand:pbrand.value,cat:pcat.value,img:imgPath,desc:pdesc.value,spec:pspec.value});
-  localStorage.setItem('desbest_extra',JSON.stringify(extra));
-  await pushData();
-  status.innerHTML='🎉 BERHASIL! Product + gambar sudah di GitHub. Tunggu 1 menit, refresh website.';
-  }catch(e){status.innerHTML='❌ Gagal: '+e.message}
-  btnAdd.disabled=false;
-}
-async function addBrand(){
-  try{checkConn();let b=bname.value.trim().toUpperCase();if(!b)return;
-  if(!allBrands().includes(b))extra.brands.push(b);
-  localStorage.setItem('desbest_extra',JSON.stringify(extra));draw();
-  await pushData();alert('Brand '+b+' berhasil ditambah ke GitHub');bname.value='';
-  }catch(e){alert('Gagal: '+e.message)}
-}
+<script src="data.js"></script><script src="katalog-data.js"></script>
+<script>
+(function(){"use strict";
+function el(id){return document.getElementById(id)}
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+var products=(typeof PRODUCTS!=='undefined'?PRODUCTS:[]).slice();
+var brands=(typeof BRANDS!=='undefined'?BRANDS:[]).slice();
+var katalog=(typeof KATALOG_JOST!=='undefined'?KATALOG_JOST:[]).slice();
+var conn={}; try{conn=JSON.parse(localStorage.getItem('desbest_gh')||'{}')}catch(e){}
+el('ghUser').value=conn.user||'';el('ghRepo').value=conn.repo||'';
+el('ghBranch').value=conn.branch||'main';el('ghToken').value=conn.token||'';
+var imgBase64='',imgFileName='';
+
+/* tabs */
+[['tabProduct','panelProduct'],['tabKatalog','panelKatalog'],['tabBrand','panelBrand']].forEach(function(pair){
+ el(pair[0]).addEventListener('click',function(){
+  ['tabProduct','tabKatalog','tabBrand'].forEach(function(t){el(t).classList.remove('active')});
+  ['panelProduct','panelKatalog','panelBrand'].forEach(function(p){el(p).classList.remove('active')});
+  el(pair[0]).classList.add('active');el(pair[1]).classList.add('active');});});
+
+/* github */
+function readConn(){conn={user:el('ghUser').value.trim(),repo:el('ghRepo').value.trim(),
+ branch:el('ghBranch').value.trim()||'main',token:el('ghToken').value.trim()};return conn}
+function saveConn(){readConn();try{localStorage.setItem('desbest_gh',JSON.stringify(conn))}catch(e){}
+ el('connMsg').innerHTML='✅ Tersimpan: <b>'+esc(conn.user||'-')+'/'+esc(conn.repo||'-')+'</b> | Token '+(conn.token?'terisi':'<b>KOSONG ❌</b>')}
+el('btnSaveConn').addEventListener('click',saveConn);
+function headers(){return{Authorization:'Bearer '+conn.token,Accept:'application/vnd.github+json'}}
+el('btnTestConn').addEventListener('click',function(){saveConn();
+ if(!conn.user||!conn.repo||!conn.token){el('connMsg').innerHTML='❌ Koneksi belum lengkap';return}
+ el('connMsg').innerHTML='⏳ Mengecek...';
+ fetch('https://api.github.com/repos/'+conn.user+'/'+conn.repo,{headers:headers()})
+ .then(function(r){return r.json().then(function(j){return{ok:r.ok,code:r.status,j:j}})})
+ .then(function(x){el('connMsg').innerHTML=x.ok?'🎉 KONEKSI BERHASIL ke <b>'+esc(x.j.full_name)+'</b>'
+  :'❌ Gagal ('+x.code+'): '+esc(x.j.message||'')})
+ .catch(function(e){el('connMsg').innerHTML='❌ '+esc(e.message)});});
+function ghPut(path,content,msg){
+ var url='https://api.github.com/repos/'+conn.user+'/'+conn.repo+'/contents/'+path;
+ return fetch(url+'?ref='+encodeURIComponent(conn.branch),{headers:headers()})
+ .then(function(r){return r.ok?r.json():null})
+ .then(function(old){var body={message:msg,content:content,branch:conn.branch};
+  if(old&&old.sha)body.sha=old.sha;
+  return fetch(url,{method:'PUT',headers:Object.assign({'Content-Type':'application/json'},headers()),body:JSON.stringify(body)})})
+ .then(function(r){if(!r.ok)return r.text().then(function(t){throw new Error(path+' ('+r.status+') '+t.slice(0,220))});return r.json()});}
+function b64(s){return btoa(unescape(encodeURIComponent(s)))}
+function needConn(){saveConn();if(!conn.user||!conn.repo||!conn.token)throw new Error('Isi koneksi GitHub + token dulu')}
+function pushProductData(){return ghPut('data.js',b64('// DATA DESBEST\nconst BRANDS='+JSON.stringify(brands)+
+ ';\nconst PRODUCTS='+JSON.stringify(products,null,1)+';\n'),'CRUD product/brand dari admin')}
+function pushKatalogData(){return ghPut('katalog-data.js',b64('// DATA KATALOG JOST\nconst KATALOG_JOST='+
+ JSON.stringify(katalog,null,1)+';\n'),'CRUD katalog JOST dari admin')}
+
+/* ===== CRUD PRODUCT ===== */
+function drawBrands(){el('pBrand').innerHTML=brands.map(function(b){return '<option>'+esc(b)+'</option>'}).join('');
+ el('brandList').innerHTML=brands.map(function(b,i){return '<div class="card"><h3>'+esc(b)+'</h3>'+
+ '<button type="button" class="btn red small" data-del-brand="'+i+'">🗑 Hapus</button></div>'}).join('');
+ Array.prototype.forEach.call(document.querySelectorAll('[data-del-brand]'),function(btn){
+  btn.addEventListener('click',function(){var i=+btn.getAttribute('data-del-brand');
+   if(!confirm('Hapus brand '+brands[i]+'?'))return;
+   brands.splice(i,1);drawBrands();drawProducts();
+   try{needConn();el('brandMsg').innerHTML='⏳ Update GitHub...';
+    pushProductData().then(function(){el('brandMsg').innerHTML='🎉 Brand terhapus di GitHub'})
+    .catch(function(e){el('brandMsg').innerHTML='❌ '+esc(e.message)})}
+   catch(e){el('brandMsg').innerHTML='❌ '+esc(e.message)}});});}
+function drawProducts(){
+ var q=el('qProduct').value.toLowerCase();
+ el('productList').innerHTML=products.map(function(p,i){
+  if(q&&(p.name+' '+p.code+' '+p.brand).toLowerCase().indexOf(q)===-1)return '';
+  return '<tr><td><img class="thumb" src="'+esc(p.img)+'"></td><td><b>'+esc(p.name)+'</b><br>'+esc(p.code)+'</td>'+
+  '<td>'+esc(p.brand)+'<br>'+esc(p.cat)+'</td><td><div class="row">'+
+  '<button type="button" class="btn small" data-edit-p="'+i+'">✏️ Edit</button>'+
+  '<button type="button" class="btn red small" data-del-p="'+i+'">🗑 Hapus</button></div></td></tr>'}).join('')
+  ||'<tr><td colspan="4">Tidak ada product</td></tr>';
+ bindProductButtons();}
+function bindProductButtons(){
+ Array.prototype.forEach.call(document.querySelectorAll('[data-edit-p]'),function(btn){
+  btn.addEventListener('click',function(){var i=+btn.getAttribute('data-edit-p'),p=products[i];
+   el('pIndex').value=i;el('pName').value=p.name||'';el('pCode').value=p.code||'';
+   el('pBrand').value=p.brand||'';el('pCat').value=p.cat||'Trailer';
+   el('pImgPath').value=p.img||'';el('pDesc').value=p.desc||'';el('pSpec').value=p.spec||'';
+   imgBase64='';el('imgPreview').src=p.img||'';el('imgPreview').style.display=p.img?'block':'none';
+   el('productFormTitle').textContent='✏️ Edit Product: '+p.code;
+   window.scrollTo(0,el('panelProduct').offsetTop);});});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-del-p]'),function(btn){
+  btn.addEventListener('click',function(){var i=+btn.getAttribute('data-del-p');
+   if(!confirm('Hapus product '+products[i].name+' '+products[i].code+'?'))return;
+   products.splice(i,1);drawProducts();
+   try{needConn();el('productMsg').innerHTML='⏳ Menghapus di GitHub...';
+    pushProductData().then(function(){el('productMsg').innerHTML='🎉 Product terhapus di GitHub'})
+    .catch(function(e){el('productMsg').innerHTML='❌ '+esc(e.message)})}
+   catch(e){el('productMsg').innerHTML='❌ '+esc(e.message)}});});}
+el('qProduct').addEventListener('input',drawProducts);
+el('pImg').addEventListener('change',function(e){var f=e.target.files[0];if(!f)return;
+ imgFileName=(el('pCode').value||el('pName').value||'product').toLowerCase()
+  .replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'')+'.'+f.name.split('.').pop().toLowerCase();
+ var r=new FileReader();r.onload=function(){imgBase64=String(r.result).split(',')[1];
+  el('imgPreview').src=r.result;el('imgPreview').style.display='block';
+  el('imgMsg').innerHTML='Upload ke <b>images/'+imgFileName+'</b>'};r.readAsDataURL(f);});
+function resetProduct(){el('pIndex').value=-1;
+ ['pName','pCode','pImgPath','pDesc','pSpec'].forEach(function(id){el(id).value=''});
+ el('pImg').value='';imgBase64='';el('imgPreview').style.display='none';el('imgMsg').innerHTML='';
+ el('productFormTitle').textContent='➕ Tambah Product';}
+el('btnResetProduct').addEventListener('click',resetProduct);
+el('btnSaveProduct').addEventListener('click',function(){
+ try{needConn()}catch(e){el('productMsg').innerHTML='❌ '+esc(e.message);return}
+ if(!el('pName').value.trim()||!el('pCode').value.trim()){el('productMsg').innerHTML='❌ Nama & Part Number wajib';return}
+ el('btnSaveProduct').disabled=true;el('productMsg').innerHTML='⏳ Menyimpan ke GitHub...';
+ var imgPath=el('pImgPath').value.trim()||'images/hero.webp';
+ var step=Promise.resolve();
+ if(imgBase64){imgPath='images/'+imgFileName;
+  step=ghPut(imgPath,imgBase64,'Upload gambar '+imgFileName);}
+ step.then(function(){
+  var item={name:el('pName').value.trim(),code:el('pCode').value.trim(),brand:el('pBrand').value,
+   cat:el('pCat').value,img:imgPath,desc:el('pDesc').value,spec:el('pSpec').value};
+  var i=+el('pIndex').value;
+  if(i>=0)products[i]=item;else products.unshift(item);
+  drawProducts();return pushProductData();
+ }).then(function(){el('productMsg').innerHTML='🎉 Product tersimpan di GitHub. Refresh website 1 menit lagi.';
+  resetProduct();})
+ .catch(function(e){el('productMsg').innerHTML='❌ '+esc(e.message)})
+ .then(function(){el('btnSaveProduct').disabled=false});});
+
+/* ===== CRUD KATALOG ===== */
+function drawKatalog(){
+ var q=el('qKatalog').value.toLowerCase(),shown=0;
+ el('katalogList').innerHTML=katalog.map(function(r,i){
+  if(q&&r.join(' ').toLowerCase().indexOf(q)===-1)return '';shown++;
+  return '<tr><td><b>'+esc(r[0])+'</b></td><td>'+esc(r[1]||'-')+'</td><td>'+esc(r[2])+'</td><td>'+esc(r[3])+'</td>'+
+  '<td><div class="row"><button type="button" class="btn small" data-edit-k="'+i+'">✏️ Edit</button>'+
+  '<button type="button" class="btn red small" data-del-k="'+i+'">🗑 Hapus</button></div></td></tr>'}).join('')
+  ||'<tr><td colspan="5">Tidak ditemukan</td></tr>';
+ el('katalogCount').innerHTML='Menampilkan <b>'+shown+'</b> dari '+katalog.length+' parts';
+ Array.prototype.forEach.call(document.querySelectorAll('[data-edit-k]'),function(btn){
+  btn.addEventListener('click',function(){var i=+btn.getAttribute('data-edit-k'),r=katalog[i];
+   el('kIndex').value=i;el('kPart').value=r[0];el('kInter').value=r[1]||'';
+   el('kDesc').value=r[2];el('kApp').value=r[3];
+   el('katalogFormTitle').textContent='✏️ Edit Katalog: '+r[0];
+   window.scrollTo(0,el('panelKatalog').offsetTop);});});
+ Array.prototype.forEach.call(document.querySelectorAll('[data-del-k]'),function(btn){
+  btn.addEventListener('click',function(){var i=+btn.getAttribute('data-del-k');
+   if(!confirm('Hapus katalog '+katalog[i][0]+' '+katalog[i][2]+'?'))return;
+   katalog.splice(i,1);drawKatalog();
+   try{needConn();el('katalogMsg').innerHTML='⏳ Menghapus di GitHub...';
+    pushKatalogData().then(function(){el('katalogMsg').innerHTML='🎉 Katalog terhapus di GitHub'})
+    .catch(function(e){el('katalogMsg').innerHTML='❌ '+esc(e.message)})}
+   catch(e){el('katalogMsg').innerHTML='❌ '+esc(e.message)}});});}
+el('qKatalog').addEventListener('input',drawKatalog);
+function resetKatalog(){el('kIndex').value=-1;
+ ['kPart','kInter','kDesc'].forEach(function(id){el(id).value=''});
+ el('katalogFormTitle').textContent='➕ Tambah Katalog JOST';}
+el('btnResetKatalog').addEventListener('click',resetKatalog);
+el('btnSaveKatalog').addEventListener('click',function(){
+ try{needConn()}catch(e){el('katalogMsg').innerHTML='❌ '+esc(e.message);return}
+ if(!el('kPart').value.trim()||!el('kDesc').value.trim()){el('katalogMsg').innerHTML='❌ Part Number & Description wajib';return}
+ var item=[el('kPart').value.trim(),el('kInter').value.trim(),el('kDesc').value.trim(),el('kApp').value];
+ var i=+el('kIndex').value;
+ if(i>=0)katalog[i]=item;else katalog.unshift(item);
+ drawKatalog();el('katalogMsg').innerHTML='⏳ Menyimpan ke GitHub...';
+ pushKatalogData().then(function(){el('katalogMsg').innerHTML='🎉 Katalog tersimpan di GitHub.';resetKatalog();})
+ .catch(function(e){el('katalogMsg').innerHTML='❌ '+esc(e.message)});});
+
+/* brand add */
+el('btnAddBrand').addEventListener('click',function(){
+ var b=el('bName').value.trim().toUpperCase();if(!b)return;
+ if(brands.indexOf(b)===-1)brands.push(b);
+ drawBrands();el('bName').value='';
+ try{needConn();el('brandMsg').innerHTML='⏳ Update GitHub...';
+  pushProductData().then(function(){el('brandMsg').innerHTML='🎉 Brand '+esc(b)+' masuk GitHub'})
+  .catch(function(e){el('brandMsg').innerHTML='❌ '+esc(e.message)})}
+ catch(e){el('brandMsg').innerHTML='❌ '+esc(e.message)}});
+
+drawBrands();drawProducts();drawKatalog();
+})();
 </script></body></html>

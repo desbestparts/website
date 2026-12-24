@@ -7,7 +7,7 @@ td{padding:9px 11px;border-bottom:1px solid #d9ecf8}.thumb{width:64px;height:48p
 .tabs button{margin:4px;padding:11px 18px;border-radius:25px;border:2px solid #006EC0;background:#fff;color:#006EC0;font-weight:bold;cursor:pointer}
 .tabs button.active{background:#006EC0;color:#fff}.panel{display:none}.panel.active{display:block}</style></head><body>
 <header><div class="logo">DESBEST<span>ADMIN CRUD</span></div>
-<nav><a href="index.html">Website</a><a href="katalog-jost-fifthwheel.html">Katalog JOST</a></nav></header>
+<nav><a href="index.html">Website</a><a href="katalog.html">Katalog JOST</a></nav></header>
 <section class="active" style="display:block">
 <h2>🔑 Koneksi GitHub</h2><div class="card">
 <label>Username</label><input id="ghUser"><label>Repository</label><input id="ghRepo">
@@ -18,7 +18,7 @@ td{padding:9px 11px;border-bottom:1px solid #d9ecf8}.thumb{width:64px;height:48p
 
 <div class="tabs" style="margin:28px 0 6px">
 <button type="button" id="tabProduct" class="active">📦 CRUD Product</button>
-<button type="button" id="tabKatalog">📋 CRUD Katalog JOST</button>
+<button type="button" id="tabKatalog">📋 CRUD Katalog</button>
 <button type="button" id="tabBrand">🏷️ CRUD Brand</button></div>
 <p id="globalMsg"></p>
 
@@ -38,25 +38,36 @@ td{padding:9px 11px;border-bottom:1px solid #d9ecf8}.thumb{width:64px;height:48p
 <button type="button" class="btn" id="btnResetProduct">↺ Batal / Form Baru</button></div>
 <p id="productMsg"></p></div>
 <h2 style="margin-top:34px">Daftar Product</h2>
-<div class="row"><input id="qProduct" placeholder="🔍 Cari product..." style="flex:1">
-<button type="button" class="btn red" id="btnDelAllProduct">🗑 Hapus Semua Product</button>
-<button type="button" class="btn" id="btnReloadGithub">🔄 Muat Ulang Data dari GitHub</button></div>
-<p id="delAllMsg"></p>
+<input id="qProduct" placeholder="🔍 Cari product...">
 <div class="tblwrap"><table><thead><tr><th>Gambar</th><th>Product</th><th>Brand/Kategori</th><th>Aksi</th></tr></thead>
 <tbody id="productList"></tbody></table></div></div>
 
 <div class="panel" id="panelKatalog">
-<h2 id="katalogFormTitle">➕ Tambah Katalog JOST</h2><div class="card">
+<h2>📚 Pilih / Tambah Katalog</h2><div class="card">
+<label>Katalog Aktif</label><select id="catSelect"></select>
+<p id="catInfo"></p>
+<label>Nama Katalog Baru</label><input id="newCatTitle" placeholder="Contoh: Truck MAN / Axle SAF">
+<label>Deskripsi Katalog</label><input id="newCatDesc" placeholder="Sparepart truck MAN">
+<div class="row"><button type="button" class="btn wa" id="btnAddCatalog">➕ Tambah Katalog Baru ke GitHub</button>
+<button type="button" class="btn red" id="btnDelCatalog">🗑 Hapus Katalog Aktif</button></div>
+<p id="catMsg"></p></div>
+<h2 id="katalogFormTitle" style="margin-top:30px">➕ Tambah Item Katalog</h2><div class="card">
 <input type="hidden" id="kIndex" value="-1">
 <label>Part Number *</label><input id="kPart" placeholder="SK8301-005">
 <label>Interchange</label><input id="kInter" placeholder="VRJS04-...">
 <label>Description *</label><input id="kDesc" placeholder="LOCK JAW">
-<label>Aplikasi</label><select id="kApp"><option>JSK38</option><option>JSK38G</option><option>JSK50</option><option>JSK52</option>
+<label>Aplikasi</label><input id="kApp" list="appList" placeholder="Contoh: FMX / FH16 / JSK52"><datalist id="appList"><option>JSK38</option><option>JSK38G</option><option>JSK50</option><option>JSK52</option><option>FMX</option><option>FH</option><option>R Series</option></datalist><select id="kAppOld" style="display:none"><option>JSK38</option><option>JSK38G</option><option>JSK50</option><option>JSK52</option>
 <option>JSK38 / JSK50</option><option>Kingpin 3.5"</option><option>Fifth Wheel 3.5"</option><option>Fifth Wheel JOST</option></select>
 <div class="row"><button type="button" class="btn wa" id="btnSaveKatalog">🚀 Simpan Katalog ke GitHub</button>
 <button type="button" class="btn" id="btnResetKatalog">↺ Batal / Form Baru</button></div>
 <p id="katalogMsg"></p></div>
-<h2 style="margin-top:34px">Daftar Katalog JOST</h2>
+<h2 style="margin-top:34px">📥 Import Massal (Paste dari Excel)</h2><div class="card">
+<p>Format per baris, kolom dipisah <b>TAB</b> (copy dari Excel) atau <b>;</b> :<br>
+<code>Part Number [TAB] Interchange [TAB] Description [TAB] Aplikasi</code></p>
+<textarea id="bulkText" rows="8" placeholder="20539293&#9;&#9;CLUTCH KIT&#9;FMX&#10;7420539293&#9;20539293&#9;CLUTCH DISC&#9;FH"></textarea>
+<button type="button" class="btn wa" id="btnBulk">🚀 Import ke Katalog Aktif + Upload GitHub</button>
+<p id="bulkMsg"></p></div>
+<h2 style="margin-top:34px">Daftar Item Katalog</h2>
 <input id="qKatalog" placeholder="🔍 Cari part number / interchange / description...">
 <p id="katalogCount"></p>
 <div class="tblwrap"><table><thead><tr><th>Part Number</th><th>Interchange</th><th>Description</th><th>Aplikasi</th><th>Aksi</th></tr></thead>
@@ -69,15 +80,14 @@ td{padding:9px 11px;border-bottom:1px solid #d9ecf8}.thumb{width:64px;height:48p
 <div id="brandList" class="grid"></div></div></div>
 </section>
 
-<script src="data.js"></script><script src="katalog-data.js"></script>
+<script src="data.js"></script><script src="katalogs.js"></script>
 <script>
 (function(){"use strict";
 function el(id){return document.getElementById(id)}
 function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
-try{localStorage.removeItem('desbest_extra')}catch(e){}
 var products=(typeof PRODUCTS!=='undefined'?PRODUCTS:[]).slice();
 var brands=(typeof BRANDS!=='undefined'?BRANDS:[]).slice();
-var katalog=(typeof KATALOG_JOST!=='undefined'?KATALOG_JOST:[]).slice();
+var catalogs=(typeof KATALOGS!=='undefined'?JSON.parse(JSON.stringify(KATALOGS)):[]);var catIdx=0;var katalog=catalogs.length?catalogs[0].items:[];
 var conn={}; try{conn=JSON.parse(localStorage.getItem('desbest_gh')||'{}')}catch(e){}
 el('ghUser').value=conn.user||'';el('ghRepo').value=conn.repo||'';
 el('ghBranch').value=conn.branch||'main';el('ghToken').value=conn.token||'';
@@ -117,8 +127,49 @@ function b64(s){return btoa(unescape(encodeURIComponent(s)))}
 function needConn(){saveConn();if(!conn.user||!conn.repo||!conn.token)throw new Error('Isi koneksi GitHub + token dulu')}
 function pushProductData(){return ghPut('data.js',b64('// DATA DESBEST\nconst BRANDS='+JSON.stringify(brands)+
  ';\nconst PRODUCTS='+JSON.stringify(products,null,1)+';\n'),'CRUD product/brand dari admin')}
-function pushKatalogData(){return ghPut('katalog-data.js',b64('// DATA KATALOG JOST\nconst KATALOG_JOST='+
- JSON.stringify(katalog,null,1)+';\n'),'CRUD katalog JOST dari admin')}
+function pushKatalogData(){if(catalogs[catIdx])catalogs[catIdx].items=katalog;
+ return ghPut('katalogs.js',b64('// DATA SEMUA KATALOG\nconst KATALOGS='+
+ JSON.stringify(catalogs,null,1)+';\n'),'CRUD katalog dari admin')}
+function drawCatalogSelect(){el('catSelect').innerHTML=catalogs.map(function(c,i){
+ return '<option value="'+i+'"'+(i===catIdx?' selected':'')+'>'+esc(c.title)+' ('+(c.items?c.items.length:0)+' parts)</option>'}).join('');
+ var c=catalogs[catIdx];el('catInfo').innerHTML=c?('Link: <b>katalog.html?id='+esc(c.id)+'</b> | '+esc(c.desc||'')):'';}
+el('catSelect').addEventListener('change',function(){catIdx=+el('catSelect').value;
+ katalog=catalogs[catIdx].items||[];catalogs[catIdx].items=katalog;resetKatalog();drawCatalogSelect();drawKatalog();});
+el('btnAddCatalog').addEventListener('click',function(){
+ var title=el('newCatTitle').value.trim();if(!title){el('catMsg').innerHTML='❌ Nama katalog wajib';return}
+ var id=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-+|-+$/g,'');
+ if(catalogs.some(function(c){return c.id===id})){el('catMsg').innerHTML='❌ Katalog sudah ada';return}
+ catalogs.push({id:id,title:title,desc:el('newCatDesc').value.trim(),items:[]});
+ catIdx=catalogs.length-1;katalog=catalogs[catIdx].items;
+ drawCatalogSelect();drawKatalog();
+ try{needConn();el('catMsg').innerHTML='⏳ Upload GitHub...';
+  pushKatalogData().then(function(){el('catMsg').innerHTML='🎉 Katalog <b>'+esc(title)+'</b> masuk GitHub & otomatis tampil di index.html menu Katalog.';
+   el('newCatTitle').value='';el('newCatDesc').value='';})
+  .catch(function(e){el('catMsg').innerHTML='❌ '+esc(e.message)})}
+ catch(e){el('catMsg').innerHTML='❌ '+esc(e.message)}});
+el('btnDelCatalog').addEventListener('click',function(){
+ var c=catalogs[catIdx];if(!c)return;
+ if(!confirm('Hapus katalog '+c.title+' beserta '+(c.items||[]).length+' parts?'))return;
+ catalogs.splice(catIdx,1);catIdx=0;katalog=catalogs.length?(catalogs[0].items||[]):[];
+ drawCatalogSelect();drawKatalog();
+ try{needConn();pushKatalogData().then(function(){el('catMsg').innerHTML='🎉 Katalog terhapus di GitHub'})
+  .catch(function(e){el('catMsg').innerHTML='❌ '+esc(e.message)})}
+ catch(e){el('catMsg').innerHTML='❌ '+esc(e.message)}});
+el('btnBulk').addEventListener('click',function(){
+ var lines=el('bulkText').value.split(/\r?\n/).filter(function(l){return l.trim()});
+ if(!lines.length){el('bulkMsg').innerHTML='❌ Paste data dulu';return}
+ var added=0;
+ lines.forEach(function(line){
+  var p=line.indexOf('\t')>=0?line.split('\t'):line.split(';');
+  p=p.map(function(x){return x.trim()});
+  if(!p[0]||/part number/i.test(p[0]))return;
+  katalog.unshift([p[0],p[1]||'',p[2]||'',p[3]||'']);added++;});
+ drawKatalog();drawCatalogSelect();
+ try{needConn();el('bulkMsg').innerHTML='⏳ Import '+added+' parts, upload GitHub...';
+  pushKatalogData().then(function(){el('bulkMsg').innerHTML='🎉 '+added+' parts masuk katalog '+esc(catalogs[catIdx].title);
+   el('bulkText').value='';})
+  .catch(function(e){el('bulkMsg').innerHTML='❌ '+esc(e.message)})}
+ catch(e){el('bulkMsg').innerHTML='❌ '+esc(e.message)}});
 
 /* ===== CRUD PRODUCT ===== */
 function drawBrands(){el('pBrand').innerHTML=brands.map(function(b){return '<option>'+esc(b)+'</option>'}).join('');
@@ -190,36 +241,6 @@ el('btnSaveProduct').addEventListener('click',function(){
  .catch(function(e){el('productMsg').innerHTML='❌ '+esc(e.message)})
  .then(function(){el('btnSaveProduct').disabled=false});});
 
-
-el('btnDelAllProduct').addEventListener('click',function(){
- if(!products.length){el('delAllMsg').innerHTML='ℹ️ Daftar product sudah kosong.';return}
- if(!confirm('HAPUS SEMUA '+products.length+' product dari website & GitHub? Brand dan Katalog tidak ikut terhapus.'))return;
- if(!confirm('Yakin bro? Ini tidak bisa dibatalkan.'))return;
- try{needConn()}catch(e){el('delAllMsg').innerHTML='❌ '+esc(e.message);return}
- var backup=products.slice();products=[];drawProducts();
- el('btnDelAllProduct').disabled=true;
- el('delAllMsg').innerHTML='⏳ Menghapus semua product di GitHub (1x upload)...';
- pushProductData().then(function(){
-  el('delAllMsg').innerHTML='🎉 BERHASIL! Semua product terhapus. Tunggu 1 menit, refresh index.html (Ctrl+Shift+R).';
- }).catch(function(e){products=backup;drawProducts();
-  el('delAllMsg').innerHTML='❌ Gagal, product dikembalikan: '+esc(e.message);
- }).then(function(){el('btnDelAllProduct').disabled=false});});
-el('btnReloadGithub').addEventListener('click',function(){
- try{needConn()}catch(e){el('delAllMsg').innerHTML='❌ '+esc(e.message);return}
- el('delAllMsg').innerHTML='⏳ Mengambil data.js terbaru dari GitHub...';
- fetch('https://api.github.com/repos/'+conn.user+'/'+conn.repo+'/contents/data.js?ref='+encodeURIComponent(conn.branch),
-  {headers:headers()})
- .then(function(r){if(!r.ok)throw new Error('data.js tidak ketemu ('+r.status+')');return r.json()})
- .then(function(j){
-  var txt=decodeURIComponent(escape(atob(j.content.replace(/\n/g,''))));
-  var mP=txt.match(/const PRODUCTS=(\[[\s\S]*?\]);/);
-  var mB=txt.match(/const BRANDS=(\[[\s\S]*?\]);/);
-  if(mP)products=JSON.parse(mP[1]);
-  if(mB)brands=JSON.parse(mB[1]);
-  drawBrands();drawProducts();
-  el('delAllMsg').innerHTML='🎉 Data terbaru dimuat: <b>'+products.length+' product</b>, '+brands.length+' brand.';
- }).catch(function(e){el('delAllMsg').innerHTML='❌ '+esc(e.message)});});
-
 /* ===== CRUD KATALOG ===== */
 function drawKatalog(){
  var q=el('qKatalog').value.toLowerCase(),shown=0;
@@ -269,6 +290,6 @@ el('btnAddBrand').addEventListener('click',function(){
   .catch(function(e){el('brandMsg').innerHTML='❌ '+esc(e.message)})}
  catch(e){el('brandMsg').innerHTML='❌ '+esc(e.message)}});
 
-drawBrands();drawProducts();drawKatalog();
+drawBrands();drawProducts();drawCatalogSelect();drawKatalog();
 })();
 </script></body></html>

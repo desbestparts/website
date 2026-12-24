@@ -2,15 +2,6 @@
 const BRANDS=["JOST","SAF-HOLLAND","BPW","WABCO","KNORR-BREMSE","SKF","TIMKEN","FLEETGUARD","DONALDSON","MANN-FILTER"];
 const PRODUCTS=[
  {
-  "name": "Kingpin 3.5 Inch",
-  "code": "JOST KZ101601",
-  "brand": "JOST",
-  "cat": "Trailer",
-  "img": "images/trailer.webp",
-  "desc": "Kingpin 3.5 inch untuk fifth wheel JSK 38, JSK 50, JSK 52.",
-  "spec": "Ukuran: 3.5 inch | Aplikasi: JSK 38/50/52 | Kondisi: Baru Original"
- },
- {
   "name": "Socket Head Bolt",
   "code": "SK2421-08",
   "brand": "JOST",
@@ -33,7 +24,7 @@ const PRODUCTS=[
   "code": "SK8301-005",
   "brand": "JOST",
   "cat": "Trailer",
-  "img": "images/sk8301-005.jfif",
+  "img": "images/trailer.webp",
   "desc": "Lock jaw pengunci kingpin.",
   "spec": "Kondisi: Baru Original"
  },

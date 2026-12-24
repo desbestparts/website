@@ -11,15 +11,6 @@ const PRODUCTS=[
   "spec": "Kondisi: Baru Original"
  },
  {
-  "name": "Wearing",
-  "code": "SK2421-56",
-  "brand": "JOST",
-  "cat": "Trailer",
-  "img": "images/hero.webp",
-  "desc": "Wearing part fifth wheel.",
-  "spec": "Kondisi: Baru Original"
- },
- {
   "name": "Lock Jaw",
   "code": "SK8301-005",
   "brand": "JOST",
@@ -63,14 +54,5 @@ const PRODUCTS=[
   "img": "images/filter-bearing.webp",
   "desc": "Bearing roda trailer dan truk.",
   "spec": "Kondisi: Baru Original"
- },
- {
-  "name": "LACTH CORD",
-  "code": "SK3521-02",
-  "brand": "JOST",
-  "cat": "Trailer",
-  "img": "images/sk3521-02.jpg",
-  "desc": "",
-  "spec": ""
  }
 ];
